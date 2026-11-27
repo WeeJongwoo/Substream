@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ContextGenerator
@@ -29,7 +30,7 @@ public class ContextGenerator
                 {
                     SkillTableData SkillData = m_dbLoader.SkillTable(id);
                     BattleContext bc = new BattleContext();
-                    bc.SkillData = SkillData;
+                    bc.SkillData = SkillData.Clone();
                     contexts.Add(bc);
                     m_writerFactory.Write(flow, bc);
                 }

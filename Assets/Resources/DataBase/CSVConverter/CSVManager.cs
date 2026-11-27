@@ -13,20 +13,19 @@ public class CSVManager : MonoBehaviour
 
     [SerializeField]
     private List<string> FILE_NAME = new List<string> { 
+        "UnitTable",
         "CardTable",
         "UseCardTable",
         "SkillTable",
-        "UnitTable",
         "LocalUser",
-        //"StatusEffect",
     };
+
     //CSV파일 파싱 직후 저장 공간
+    private List<Dictionary<string, object>> UnitTable = new List<Dictionary<string, object>>();
     private List<Dictionary<string, object>> CardTable = new List<Dictionary<string, object>>();
     private List<Dictionary<string, object>> UseCardTable = new List<Dictionary<string, object>>();
     private List<Dictionary<string, object>> SkillTable = new List<Dictionary<string, object>>();
-    private List<Dictionary<string, object>> UnitTable = new List<Dictionary<string, object>>();
     private List<Dictionary<string, object>> LocalUser = new List<Dictionary<string, object>>();
-    private List<Dictionary<string, object>> StatusEffect = new List<Dictionary<string, object>>();
 
     public void Initialize(Dictionary<string, DataScriptableObjects> database)
     {
@@ -77,7 +76,6 @@ public class CSVManager : MonoBehaviour
 
     private bool ConvertCSVToScriptableObject(string dataName, List<Dictionary<string, object>> parsedData, Dictionary<string,DataScriptableObjects> datacontainers)
     {
-        //불러올 data파일 + "Data" 문자열을 추가하여 타입을 찾음
         Type type = Type.GetType(dataName + "Data");
         if (type == null)
         {

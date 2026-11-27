@@ -45,25 +45,9 @@ public class StatusEffectSkillStrategy : IActionStrategy
             return false;
         }
         battleFacade.ApplyStatusEffect(flow, (BattleContext)context, input.CasterUnit);
-        return true;
+        return true;    
     }
 }
-
-public class ETCStrategy : IActionStrategy
-{
-    public bool Execute(Flow flow, ActionContext context, BattleFacade battleFacade)
-    {
-        CardAbilityFlowInput input = (CardAbilityFlowInput)flow.Input;
-        if (!battleFacade.IsAlive(input.CasterUnit))
-        {
-            return false;
-        }
-        battleFacade.ETC(flow, (BattleContext)context);
-        return true;
-    }
-}
-
-
 
 
 
@@ -78,6 +62,20 @@ public class DamageSkillStrategy : IActionStrategy
             return false;
         }
         battleFacade.ApplyDamage(flow, (BattleContext)context);
+        return true;
+    }
+}
+
+public class SelfHarmSkillStrategy : IActionStrategy
+{
+    public bool Execute(Flow flow, ActionContext context, BattleFacade battleFacade)
+    {
+        CardAbilityFlowInput input = (CardAbilityFlowInput)flow.Input;
+        if (!battleFacade.IsAlive(input.CasterUnit))
+        {
+            return false;
+        }
+        battleFacade.ApplySelfHarm(flow, (BattleContext)context);
         return true;
     }
 }
@@ -159,20 +157,4 @@ public class UnitDyingStrategy : IActionStrategy
     }
 }
 
-
-
 /*========================================================*/
-
-public class DrawSystemStrategy : IActionStrategy
-{
-    public bool Execute(Flow flow, ActionContext context, BattleFacade battleFacade)
-    {
-        SystemDrawCardFlowInput input = (SystemDrawCardFlowInput)flow.Input;
-        if (!battleFacade.IsAlive(input.CasterUnit))
-        {
-            return false;
-        }
-        battleFacade.DrawCard(flow, input, (DrawCardActionContext)context);
-        return true;
-    }
-}

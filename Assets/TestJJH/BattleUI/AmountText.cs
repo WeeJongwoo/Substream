@@ -48,7 +48,7 @@ public class AmountText : UIObject
             case EChangeSource.Bleed:
                 StartCoroutine(FadeOut(OverloadDamageColor));
                 return;
-            case EChangeSource.Skill:
+            case EChangeSource.Card:
             case EChangeSource.System:
                 break;
         }

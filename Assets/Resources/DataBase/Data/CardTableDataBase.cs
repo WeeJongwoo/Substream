@@ -10,12 +10,11 @@ public class CardTableData
 {
     public int ID;
     public string Name;
-    public ECardType CardType;
+    public EActionCategory ActionCategory;
     public ECardRarity CardRarity;
     public int Cost;
-    public ETargetType TargetType;
+    public ESelectType SelectType;
     public string CardText;
-    public string Texture;
     public List<int> SkillID = new List<int>();
     public string Sound;
 }

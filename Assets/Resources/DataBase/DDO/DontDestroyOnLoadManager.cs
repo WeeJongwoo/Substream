@@ -47,8 +47,6 @@ public class DontDestroyOnLoadManager : MonoBehaviour
     [SerializeField]
     private SkillTableDataBase m_skillTable;
     [SerializeField]
-    private StatusEffectDataBase m_statusEffect;
-    [SerializeField]
     private UseCardTableDataBase m_useCardTable;
     [SerializeField]
     private UnitTableDataBase m_unitTable;
@@ -58,7 +56,6 @@ public class DontDestroyOnLoadManager : MonoBehaviour
     public UnitTableDataBase UnitTableDataBase { get => m_unitTable; }
     public LocalUserDataBase LocalUserDataBase { get => m_localUser; }
     public SkillTableDataBase SkillTableDataBase { get => m_skillTable; }
-    public StatusEffectDataBase StatusEffectDataBase { get => m_statusEffect; }
     public UseCardTableDataBase UseCardDataBase { get => m_useCardTable; }
 
     public SkillTableData SkillTable(int ID)
@@ -106,14 +103,12 @@ public class DontDestroyOnLoadManager : MonoBehaviour
         m_cardTable = new CardTableDataBase();
         m_localUser = new LocalUserDataBase();
         m_skillTable = new SkillTableDataBase();
-        m_statusEffect = new StatusEffectDataBase();
         m_unitTable = new UnitTableDataBase();
         m_useCardTable = new UseCardTableDataBase();
 
         m_DataBase.Add("CardTable", m_cardTable);
         m_DataBase.Add("LocalUser", m_localUser);
         m_DataBase.Add("SkillTable", m_skillTable);
-        m_DataBase.Add("StatusEffect", m_statusEffect);
         m_DataBase.Add("UnitTable", m_unitTable);
         m_DataBase.Add("UseCardTable", m_useCardTable);
 

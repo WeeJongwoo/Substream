@@ -18,16 +18,21 @@ public class UnitTableData : Unit
     public float CriticalDamage;
     public int AetherRecoverPoint;
     public float Penetration;
-    public string CharacterAnimationPrefab;
+    public float AggroRate;
+    public string AnimationPrefab;
+    public EUnitAnimType Anim1Type;
+    public EUnitAnimType Anim2Type;
 
     public override int IngameUnitID()
     {
         return ID;
     }
+
     public UnitTableData()
     {
 
     }
+
     public UnitTableData(UnitTableData Prototype)
     {
         this.ID = Prototype.ID;
@@ -39,7 +44,11 @@ public class UnitTableData : Unit
         this.CriticalRate = Prototype.CriticalRate;
         this.CriticalDamage = Prototype.CriticalDamage;
         this.AetherRecoverPoint = Prototype.AetherRecoverPoint;
-        this.CharacterAnimationPrefab = Prototype.CharacterAnimationPrefab;
+        this.Penetration = Prototype.Penetration;
+        this.AggroRate = Prototype.AggroRate;
+        this.AnimationPrefab = Prototype.AnimationPrefab;
+        this.Anim1Type = Prototype.Anim1Type;
+        this.Anim2Type = Prototype.Anim2Type;
     }
 }
 

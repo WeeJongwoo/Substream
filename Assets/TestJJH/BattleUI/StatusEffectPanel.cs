@@ -35,28 +35,39 @@ public class StatusEffectPanel : MonoBehaviour
         return m_statusEffectUIPool.GetObject();
     }
 
-    public void ChangeStatusEffect(Sprite uiSprite, EStatusEffectType statusType, int roundDuration, int turnDuration, int stack)
+    public void ChangeStatusEffect(Sprite uiSprite, EStatusEffectType statusType, int stack)
     {
-        if (turnDuration == 0 && roundDuration == 0)
+        // 상태이상 완전 제거
+        if (stack <= 0)
         {
             if (m_statusEffectUIDic.TryGetValue(statusType, out var ui))
             {
                 m_statusEffectUIDic.Remove(statusType);
+
                 ReturnUI(ui);
             }
 
             return;
         }
 
+        // 기존 상태이상 수량 변경
         if (m_statusEffectUIDic.TryGetValue(statusType, out var currentUI))
         {
-            currentUI.ReInit(roundDuration, turnDuration, stack);
+            currentUI.ReInit(stack);
         }
+        // 신규 상태이상 UI 생성
         else
         {
             var ui = GetUI();
+
             m_statusEffectUIDic.Add(statusType, ui);
-            ui.InitIalize(uiSprite, roundDuration, turnDuration, stack);
+
+            ui.InitIalize(uiSprite, stack);
         }
+    }
+
+    public void NewStatusEffect(Sprite uiSprite, EStatusEffectType statusType, int stack)
+    {
+        ChangeStatusEffect(uiSprite, statusType, stack);
     }
 }

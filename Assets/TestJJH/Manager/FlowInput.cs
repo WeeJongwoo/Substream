@@ -11,27 +11,31 @@ public class CardAbilityFlowInput : FlowInput
 {
     public Unit CasterUnit;
     public Card CasterCard;
-    public int SelectTargetPosition;
+    public Unit SelectUnit;
 
-    public CardAbilityFlowInput(Unit unit, Card card, int selectTargetPosition)
+    public readonly int ReservedAetherCost;
+
+    public CardAbilityFlowInput(Unit unit, Card card, Unit targetUnit)
     {
         CasterUnit = unit;
         CasterCard = card;
-        SelectTargetPosition = selectTargetPosition;    
+        SelectUnit = targetUnit;
+
+        ReservedAetherCost = card.CardData.Cost;
     }
 }
 
-public class SkillAbilityFlowInput : FlowInput
+public class UltimateAbilityFlowInput : FlowInput
 {
     public Unit CasterUnit;
     public Card CasterCard;
-    public int SelectTargetPosition;
+    public Unit SelectUnit;
 
-    public SkillAbilityFlowInput(Unit unit, Card card, int selectTargetPosition)
+    public UltimateAbilityFlowInput(Unit unit, Card card, Unit targetUnit)
     {
         CasterUnit = unit;
         CasterCard = card;
-        SelectTargetPosition = selectTargetPosition;
+        SelectUnit = targetUnit;
     }
 }
 
@@ -47,9 +51,11 @@ public class UnitDyingFlowInput : FlowInput
 
 public class TurnEndFlowInput : FlowInput
 {
-    public TurnEndFlowInput()
-    {
+    public Unit CurrentUnit;
 
+    public TurnEndFlowInput(Unit currentUnit)
+    {
+        CurrentUnit = currentUnit;  
     }
 }
 
@@ -69,5 +75,13 @@ public class SystemDrawCardFlowInput : FlowInput
     {
         CasterUnit = unit;
         Amount = amount;    
+    }
+}
+
+public class ReservationCancelFlowInput : FlowInput
+{
+    public ReservationCancelFlowInput()
+    {
+
     }
 }

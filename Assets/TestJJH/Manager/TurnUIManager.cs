@@ -31,6 +31,8 @@ public class TurnUIManager : BaseUI<TurnManager>
     private Text m_aetherText3;
     private StringBuilder m_stringBuilder = new StringBuilder(32);
 
+    [SerializeField]
+    private Transform m_aetherText;
 
     public override void Initialize() 
     {
@@ -38,7 +40,7 @@ public class TurnUIManager : BaseUI<TurnManager>
 
         m_turnEndButton.onClick.AddListener(() => {
             if (!m_model.IsTurnInputLocked)
-                m_masterManager.SetTurn();
+                m_masterManager.RequestSetTurn();
         });
     }
 
@@ -63,11 +65,40 @@ public class TurnUIManager : BaseUI<TurnManager>
         }
 
         SetRoundAetherInfo();
+        SetPlayerTurnUI();
+
+        if (m_model.CurrentTurnUnit == null)
+            return;
+
         SetPortrait();
         SetNowTurnIndicator();
     }
 
-    public void SetRoundAetherInfo( )
+    [SerializeField]
+    private Text m_availableAetherText;
+
+    public void RefreshAvailableAether()
+    {
+        if (m_availableAetherText == null)
+            return;
+
+        m_availableAetherText.text =
+            m_model.CurrentAetherCount.ToString();
+    }
+
+    private void SetPlayerTurnUI()
+    {
+        Unit currentUnit = m_model.CurrentTurnUnit;
+
+        bool isCharacterTurn =
+            currentUnit != null &&
+            currentUnit.IsCharacter;
+
+        m_aetherText.gameObject.SetActive(isCharacterTurn);
+        m_turnEndButton.gameObject.SetActive(isCharacterTurn);
+    }
+
+    public void SetRoundAetherInfo()
     {
         m_stringBuilder.Clear();
         m_stringBuilder
@@ -84,6 +115,60 @@ public class TurnUIManager : BaseUI<TurnManager>
         m_stringBuilder
             .Append(m_model.CurrentTurnMaxAetherCount);
         m_aetherText3.text = m_stringBuilder.ToString();
+    }
+
+
+    public IEnumerator ChangeAetherInfo(
+        bool ChangePossessed, bool ChangeMax,
+        int PossessedPrevious, int PossessedCurrent,
+        int MaxPrevious, int MaxCurrent)
+    {
+        const float stepDuration = 0.08f;
+
+        bool possessedChanged =
+            PossessedPrevious != PossessedCurrent;
+
+        bool maxChanged =
+            MaxPrevious != MaxCurrent;
+
+        // 실제 변경이 없으면 연출 생략
+        if (!possessedChanged && !maxChanged)
+            yield break;
+
+        int possessed = PossessedPrevious;
+        int max = MaxPrevious;
+
+        // 변경 전 수치부터 출력
+        if (possessedChanged)
+            m_aetherText2.text = possessed.ToString();
+
+        if (maxChanged)
+            m_aetherText3.text = max.ToString();
+
+        // 두 수치 중 변경 폭이 큰 쪽을 기준으로 반복
+        int stepCount = Mathf.Max(
+            Mathf.Abs(PossessedCurrent - PossessedPrevious),
+            Mathf.Abs(MaxCurrent - MaxPrevious)
+        );
+
+        for (int i = 0; i < stepCount; i++)
+        {
+            yield return new WaitForSecondsRealtime(stepDuration);
+
+            // 보유 에테르 변경
+            if (possessed != PossessedCurrent)
+            {
+                possessed += possessed < PossessedCurrent ? 1 : -1;
+                m_aetherText2.text = possessed.ToString();
+            }
+
+            // 최대 에테르 변경
+            if (max != MaxCurrent)
+            {
+                max += max < MaxCurrent ? 1 : -1;
+                m_aetherText3.text = max.ToString();
+            }
+        }
     }
 
 
@@ -108,30 +193,31 @@ public class TurnUIManager : BaseUI<TurnManager>
         }
     }
 
-    public override void SetTurn()
+    public override void OnTurnEnd()
     {
+        SetPlayerTurnUI();
+
+        if (m_model.CurrentTurnUnit == null)
+            return;
+
         SetPortrait();
         SetNowTurnIndicator();
     }
 
-    public override void SetRound()
+    public override void OnRoundEnd()
     {
         SetRoundAetherInfo();
     }
 
     public void SetNowTurnIndicator()
     {
-        m_characterUIManager.SetNowTurnIndicator(m_model.CurrentTurnUnit.IsCharacter, m_model.CurrentTurnUnit.Position);
-        m_monsterUIManager.SetNowTurnIndicator(m_model.CurrentTurnUnit.IsCharacter, m_model.CurrentTurnUnit.Position);
+        m_characterUIManager.SetNowTurnIndicator(m_model.CurrentTurnUnit);
+        m_monsterUIManager.SetNowTurnIndicator(m_model.CurrentTurnUnit);
     }
 
-    public override void UseCard(Card card)
-    {
-        SetRoundAetherInfo();
-    }
-
-    public override void UnitDying(Unit unit)
+    public override IEnumerator UnitDying(Unit unit)
     {
         SetPortrait();
+        yield return null;
     }
 }

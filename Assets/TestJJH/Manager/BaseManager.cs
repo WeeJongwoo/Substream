@@ -22,20 +22,12 @@ public abstract class BaseManager : AccessableDataBase
     {
     }
 
-    public virtual void SetTurn()
-    {
-    }
-
-    public virtual void SetRound()
-    {
-
-    }
-
     public virtual void UseCard(Card card)
     {
     }
 
-    public abstract void UnitDying(Unit unit);
+    public virtual void DiscardCard(Card card)
+    { }
 
     public bool ConnectsDataBase()
     {
@@ -45,6 +37,7 @@ public abstract class BaseManager : AccessableDataBase
         }
         return true;
     }
+
 }
 
 interface IUpdatableManager

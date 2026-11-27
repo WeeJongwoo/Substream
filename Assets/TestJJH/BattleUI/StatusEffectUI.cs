@@ -15,29 +15,20 @@ public class StatusEffectUI : UIObject
     private Text m_statusEffectStackCount;
 
 
-    public void InitIalize(Sprite image, int roundDuraion, int turnDuration, int stack)
+    public void InitIalize(Sprite image, int stack)
     {
         m_statusEffectImage.sprite = image;
-        
-        m_statusEffectTurnDuration.text = turnDuration.ToString();
-        if (turnDuration <= 0) m_statusEffectTurnDuration.text = " ";
 
-        m_statusEffectRoundDuration.text = roundDuraion.ToString();
-        if (roundDuraion <= 0) m_statusEffectRoundDuration.text = " ";
-
-        m_statusEffectStackCount.text = stack.ToString();
-        if (stack <= 0) m_statusEffectStackCount.text = " ";
+        ReInit(stack);
     }
 
-    public void ReInit(int roundDuraion, int turnDuration, int stack)
+    public void ReInit(int stack)
     {
-        m_statusEffectTurnDuration.text = turnDuration.ToString();
-        if (turnDuration <= 0) m_statusEffectTurnDuration.text = " ";
+        // 지속시간 출력 제거
+        m_statusEffectTurnDuration.text = string.Empty;
+        m_statusEffectRoundDuration.text = string.Empty;
 
-        m_statusEffectRoundDuration.text = roundDuraion.ToString();
-        if (roundDuraion <= 0) m_statusEffectRoundDuration.text = " ";
-
-        m_statusEffectStackCount.text = stack.ToString();
-        if (stack <= 0) m_statusEffectStackCount.text = " ";
+        // Stack 수량만 출력
+        m_statusEffectStackCount.text = stack > 0 ? stack.ToString() : string.Empty;
     }
 }

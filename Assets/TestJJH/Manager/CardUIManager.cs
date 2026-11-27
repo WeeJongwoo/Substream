@@ -1,569 +1,418 @@
-
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using System.Collections;
-using System;
-using System.Resources;
-using Spine;
-using Unity.VisualScripting;
 
-
+// Coordinator only: updates panels, connects a hand-card click to target selection,
+// and forwards a finished selection to MasterManager.
 public class CardUIManager : BaseUI<CardManager>
 {
-    [SerializeField]
-    private UnitSelectHelper m_unitSelectHelper;
-    [SerializeField]
-    private Transform m_cardUIManager2;
+    [Header("Battle Entry")]
+    [SerializeField, Min(0f)]
+    private float m_handEntryDelay = 0.5f;
+
+    [Header("Target selection")]
+    [SerializeField] private UnitSelectHelper m_unitSelectHelper;
+    [SerializeField] private HandPanelSlot m_handPanelSlot;
+
+    [Header("Collection browser")]
+    [SerializeField] private DeckGraveyardCardPanelSlot m_deckGraveyardCardPanelSlotPrefab;
+    [SerializeField] private Transform m_deckSlot;
+    [SerializeField] private Transform m_graveyardSlot;
+    [SerializeField] private GameObject m_deckGraveyardPanel;
+    [SerializeField] private GameObject m_deckPanel;
+    [SerializeField] private GameObject m_graveyardPanel;
+    [SerializeField] private Button m_viewDeckButton;
+    [SerializeField] private Button m_closeCardPanelButton;
+    [SerializeField] private Button m_selectDeckButton;
+    [SerializeField] private Button m_selectGraveyardButton;
+
+    [Header("Feedback")]
+    [SerializeField] private Image m_textMessageImage;
+    [SerializeField] private Text m_textMessageText;
+
+    private readonly Dictionary<Unit, DeckGraveyardCardPanelSlot> m_deckPanels =
+        new Dictionary<Unit, DeckGraveyardCardPanelSlot>();
+    private readonly Dictionary<Unit, DeckGraveyardCardPanelSlot> m_graveyardPanels =
+        new Dictionary<Unit, DeckGraveyardCardPanelSlot>();
 
     private TurnManager m_turnManager;
-
-    private int m_thisTurnMaxCardCount;
-
-    [Header("NotEnough")]
-    [SerializeField]
-    private Image m_textMessageImage;
-    [SerializeField]
-    private Text m_textMessageText;
-
-    [Header("Hand")]
-    [SerializeField]
-    private HandPanelSlot m_handPanelSlot;
-    [SerializeField]
-    private GridLayoutGroup m_layoutGroup;
-
-    [Header("UIButton")]
-    [SerializeField]
-    private Button m_viewDeckButton;
-    [SerializeField]
-    private Button m_closeCardPanelButton;
-
-    [Header("DeckAndGraveyard")]
-    [SerializeField]
-    private CardPanelSlot m_deckGraveyardCardPanelSlotPrefab;
-    [SerializeField]
-    private Transform m_deckGraveyardPanel;
-
-    [Header("Deck")]
-    [SerializeField]
-    private Button m_selectDeckButton;
-    [SerializeField]
-    private Transform m_deckPanel;
-    [SerializeField]
-    private Transform m_deckSlot;
-    private Dictionary<Unit,DeckGraveyardCardPanelSlot> m_deckPanelSlot;
-
-    [Header("Graveyard")]
-    [SerializeField]
-    private Button m_selectGraveyardButton;
-    [SerializeField]
-    private Transform m_graveyardPanel;
-    [SerializeField]
-    private Transform m_graveyardSlot;
-    private Dictionary<Unit,DeckGraveyardCardPanelSlot> m_graveyardPanelSlot;
-
-    private Coroutine m_selectUnitCor = null;
+    private Unit m_displayedUnit;
+    private CardSlot m_selectedSlot;
+    private Coroutine m_selectionRoutine;
+    private Coroutine m_messageRoutine;
+    private bool m_collectionDirty = true;
+    private bool m_initialized;
 
     public override void Initialize()
     {
-        m_handPanelSlot.gameObject.SetActive(true);
-
-        m_handPanelSlot.gameObject.name = "HandPanelSlot";
-        m_handPanelSlot.Initialize();
-        
-        DeckAndGraveyardPanelInitialize();
+        if (m_initialized) return;
+        m_initialized = true;
 
         m_unitSelectHelper.Initialize();
+
+        m_viewDeckButton.onClick.AddListener(OpenCollection);
+        m_closeCardPanelButton.onClick.AddListener(CloseCollection);
+        m_selectDeckButton.onClick.AddListener(ShowDeck);
+        m_selectGraveyardButton.onClick.AddListener(ShowGraveyard);
+
+        m_deckGraveyardPanel.SetActive(false);
     }
-
-    private void DeckAndGraveyardPanelInitialize()
-    {
-        m_deckPanelSlot = new Dictionary<Unit, DeckGraveyardCardPanelSlot>();
-        m_graveyardPanelSlot = new Dictionary<Unit, DeckGraveyardCardPanelSlot>();
-
-        m_deckGraveyardPanel.gameObject.SetActive(false);
-
-        m_viewDeckButton.onClick.RemoveAllListeners();
-        m_selectDeckButton.onClick.RemoveAllListeners();
-        m_selectGraveyardButton.onClick.RemoveAllListeners();
-        m_closeCardPanelButton.onClick.RemoveAllListeners();
-
-        m_viewDeckButton.onClick.AddListener(() => {
-            m_deckGraveyardPanel.gameObject.SetActive(true);
-            m_deckPanel.gameObject.SetActive(true);
-            m_graveyardPanel.gameObject.SetActive(false);
-        });
-
-        m_closeCardPanelButton.onClick.AddListener(() => {
-            m_deckGraveyardPanel.gameObject.SetActive(false);
-        });
-
-        m_selectDeckButton.onClick.AddListener(() =>
-        {
-            m_deckPanel.gameObject.SetActive(true);
-            m_graveyardPanel.gameObject.SetActive(false);
-        });
-        m_selectGraveyardButton.onClick.AddListener(() =>
-        {
-            m_deckPanel.gameObject.SetActive(false);
-            m_graveyardPanel.gameObject.SetActive(true);
-        });
-    }
-
-    private Coroutine m_notEnoughAetherTextMessageEnumerator = null;
-    private Coroutine m_itIsAWrongSelectTextMessageEnumerator = null;
 
     public override void DataInitialize()
     {
-        DeckAndGraveyardPanelDataInitialize();
-        m_unitSelectHelper.DataInitialize();
         m_turnManager = m_masterManager.TurnManager;
-    }
+        m_handPanelSlot.gameObject.SetActive(false);
+        m_handPanelSlot.Initialize(ResourcesManager);
+        m_handPanelSlot.CardClicked += OnHandCardClicked;
+        m_unitSelectHelper.DataInitialize();
 
-    private void DeckAndGraveyardPanelDataInitialize()
-    {
-        foreach(var c in m_model.Deck)
+        foreach (var entry in m_model.Deck)
         {
-            if (!c.Key.IsCharacter) continue;
-            var newSlot = Instantiate(m_deckGraveyardCardPanelSlotPrefab).GetComponent<DeckGraveyardCardPanelSlot>();
-            newSlot.transform.SetParent(m_deckSlot, true);
-            m_deckPanelSlot.Add(c.Key, newSlot);
+            if (!entry.Key.IsCharacter) continue;
+            var panel = Instantiate(m_deckGraveyardCardPanelSlotPrefab, m_deckSlot, false);
+            panel.Initialize(ResourcesManager);
+            m_deckPanels.Add(entry.Key, panel);
         }
-        foreach (var c in m_model.Graveyard)
+
+        foreach (var entry in m_model.Graveyard)
         {
-            if (!c.Key.IsCharacter) continue;
-            var newSlot = Instantiate(m_deckGraveyardCardPanelSlotPrefab).GetComponent<DeckGraveyardCardPanelSlot>();
-            newSlot.transform.SetParent(m_graveyardSlot, true);
-            m_graveyardPanelSlot.Add(c.Key, newSlot);
+            if (!entry.Key.IsCharacter) continue;
+            var panel = Instantiate(m_deckGraveyardCardPanelSlotPrefab, m_graveyardSlot, false);
+            panel.Initialize(ResourcesManager);
+            m_graveyardPanels.Add(entry.Key, panel);
         }
-        
-        foreach (var c in m_deckPanelSlot)
-        {
-            c.Value.Initialize();
-        }
-        foreach (var c in m_graveyardPanelSlot)
-        {
-            c.Value.Initialize();
-        }
+        m_collectionDirty = true;
     }
 
     public override void Synchronization()
     {
-        HandGridInit(m_model.NowHand, this.ResourcesManager);
-        SetCardEvent(m_handPanelSlot);
-
-        foreach (var d in m_deckPanelSlot)
-        {
-            d.Value.Synchronization();
-        }
-        foreach (var g in m_graveyardPanelSlot)
-        {
-            g.Value.Synchronization();
-        }
+        RefreshCurrentTurnHand();
 
         DeckAndGraveyardGridUpdate();
     }
 
-    public override void UseCard(Card card)
+    public override void OnTurnEnd()
     {
+        RefreshCurrentTurnHand();
+
         DeckAndGraveyardGridUpdate();
     }
 
-    public override void SetTurn()
+    public IEnumerator PlayInitialHandEntry()
     {
-        HandGridInit(m_model.NowHand, this.ResourcesManager);
+        // 추후 카드 등장 애니메이션으로 교체할 부분
+        yield return new WaitForSecondsRealtime(
+            m_handEntryDelay
+        );
+
+        m_handPanelSlot.gameObject.SetActive(true);
+
+        // TODO:
+        // CardSlot별 등장 애니메이션
+        // 순차적인 카드 이동 및 확대
+        // 카드 등장 사운드
+    }
+
+    // Call from UIDrawCardEvent. 'replaceHand' must be true for a fresh turn hand,
+    // and false for extra card draw effects.
+    public IEnumerator DrawNewHandCard(Unit drawer, List<Card> cards, bool replaceHand = false)
+    {
+        if (drawer == null || !drawer.IsCharacter) yield break;
+
+        if (replaceHand || m_displayedUnit != drawer)
+        {
+            CancelSelection();
+            m_handPanelSlot.ClearCards();
+            m_displayedUnit = drawer;
+        }
+
+        if (cards != null)
+        {
+            foreach (Card card in cards)
+            {
+                m_handPanelSlot.AddCard(card);
+                // Insert a draw animation here when available; keep UIFacade's yield contract.
+            }
+        }
+
         DeckAndGraveyardGridUpdate();
-
-        if(m_selectUnitCor != null)
-        {
-            StopCoroutine(m_selectUnitCor);
-            m_unitSelectHelper.SetSelector();
-            m_unitSelectHelper.TurnOffSelectPanel();
-        }
+        yield break;
     }
 
-    public void DrawNewHandCard()
+    // Note: called by MasterManager when card reservation/discard changes a collection.
+    public void DeckAndGraveyardGridUpdate()
     {
-        foreach(var card in m_model.TemtQueueForCardsToBeAdded)
-        {
-            DrawCard(card);
-        }
-        SetCardEvent(m_handPanelSlot);
-    }
-
-    private void DrawCard(Card card)
-    {
-        CardSlot newSlot = m_handPanelSlot.GetObject();
-        newSlot.gameObject.name = "새로 드로우한 카드";
-        newSlot.ReInit(m_thisTurnMaxCardCount, card, card.CardData.Cost % 3,
-            ResourcesManager.Card_Cost(card.CardData.Cost % 3),
-            ResourcesManager.Card_Image(1001),
-            ResourcesManager.Card_Frame(card.CardData.Cost % 3)
-            );
-        m_handPanelSlot.AddSlot(newSlot);
-        m_thisTurnMaxCardCount++;
-
-        // 카드 버튼의 이벤트 트리거 로드
-        EventTrigger eventTrigger = newSlot.Event;
-
-        // 마우스가 버튼 위에 올라가는 이벤트
-        EventTrigger.Entry Entry = new EventTrigger.Entry();
-        Entry.eventID = EventTriggerType.PointerEnter;
-        Entry.callback.AddListener((data) => {
-            m_handPanelSlot.OnMouseCardEvent(newSlot);
-        });
-
-        // 마우스가 버튼 위에서 내려가는 이벤트
-        EventTrigger.Entry Exit = new EventTrigger.Entry();
-        Exit.eventID = EventTriggerType.PointerExit;
-        Exit.callback.AddListener((data) => {
-            if (!newSlot.s_isReady)
-            {
-                m_handPanelSlot.SetCardEvent(newSlot);
-            }
-        });
-
-        // 버튼을 클릭하는 이벤트
-        EventTrigger.Entry ClickEnter = new EventTrigger.Entry();
-        ClickEnter.eventID = EventTriggerType.PointerDown;
-        ClickEnter.callback.AddListener((UnityEngine.Events.UnityAction<BaseEventData>)((data) => {
-        }));
-
-        EventTrigger.Entry ClickExit = new EventTrigger.Entry();
-        ClickExit.eventID = EventTriggerType.PointerUp;
-        ClickExit.callback.AddListener((UnityEngine.Events.UnityAction<BaseEventData>)((data) => {
-            if (newSlot.s_isReady)
-            {
-                StopCoroutine(m_selectUnitCor);
-                m_unitSelectHelper.SetSelector();
-                m_unitSelectHelper.TurnOffSelectPanel();
-                newSlot.s_isReady = false;
-                return;
-            }
-
-            m_handPanelSlot.SetCardEvent();
-            m_handPanelSlot.OnMouseCardEvent(newSlot);
-            newSlot.s_isReady = true;
-            if (m_selectUnitCor != null)
-            {
-                StopCoroutine(m_selectUnitCor);
-                m_selectUnitCor = StartCoroutine(SelectUnit(newSlot));
-            }
-            else
-            {
-                m_selectUnitCor = StartCoroutine(SelectUnit(newSlot));
-            }
-        }));
-
-        eventTrigger.triggers.Add(ClickEnter);
-        eventTrigger.triggers.Add(ClickExit);
-        eventTrigger.triggers.Add(Entry);
-        eventTrigger.triggers.Add(Exit);
-
-        m_thisTurnMaxCardCount++;
-    }
-
-    public void HandGridInit(List<Card> cards, ResourceManager resourceManager)
-    {
-        m_handPanelSlot.Synchronization();
-
-        for (int i = 0; i < cards.Count; i++)
-        {
-            CardSlot newSlot = m_handPanelSlot.GetObject();
-            newSlot.ReInit(i, cards[i], cards[i].CardData.Cost % 3,
-                resourceManager.Card_Cost(cards[i].CardData.Cost % 3),
-                resourceManager.Card_Image(1001),
-                resourceManager.Card_Frame(cards[i].CardData.Cost % 3)
-                );
-            m_handPanelSlot.AddSlot(newSlot);
-            m_thisTurnMaxCardCount++;
-
-            // 카드 버튼의 이벤트 트리거 로드
-            EventTrigger eventTrigger = newSlot.Event;
-
-            // 마우스가 버튼 위에 올라가는 이벤트
-            EventTrigger.Entry Entry = new EventTrigger.Entry();
-            Entry.eventID = EventTriggerType.PointerEnter;
-            Entry.callback.AddListener((data) => {
-                m_handPanelSlot.OnMouseCardEvent(newSlot);
-            });
-
-            // 마우스가 버튼 위에서 내려가는 이벤트
-            EventTrigger.Entry Exit = new EventTrigger.Entry();
-            Exit.eventID = EventTriggerType.PointerExit;
-            Exit.callback.AddListener((data) => {
-                if (!newSlot.s_isReady)
-                {
-                    m_handPanelSlot.SetCardEvent(newSlot);
-                }
-            });
-
-            // 버튼을 클릭하는 이벤트
-            EventTrigger.Entry ClickEnter = new EventTrigger.Entry();
-            ClickEnter.eventID = EventTriggerType.PointerDown;
-            ClickEnter.callback.AddListener((UnityEngine.Events.UnityAction<BaseEventData>)((data) => {
-            }));
-
-            EventTrigger.Entry ClickExit = new EventTrigger.Entry();
-            ClickExit.eventID = EventTriggerType.PointerUp;
-            ClickExit.callback.AddListener((UnityEngine.Events.UnityAction<BaseEventData>)((data) => {
-                if (newSlot.s_isReady)
-                {
-                    StopCoroutine(m_selectUnitCor);
-                    m_unitSelectHelper.SetSelector();
-                    m_unitSelectHelper.TurnOffSelectPanel();
-                    newSlot.s_isReady = false;
-                    return;
-                }
-
-                m_handPanelSlot.SetCardEvent();
-                m_handPanelSlot.OnMouseCardEvent(newSlot);
-                newSlot.s_isReady = true;
-                if (m_selectUnitCor != null)
-                {
-                    StopCoroutine(m_selectUnitCor);
-                    m_selectUnitCor = StartCoroutine(SelectUnit(newSlot));
-                }
-                else
-                {
-                    m_selectUnitCor = StartCoroutine(SelectUnit(newSlot));
-                }
-            }));
-
-            eventTrigger.triggers.Add(ClickEnter);
-            eventTrigger.triggers.Add(ClickExit);
-            eventTrigger.triggers.Add(Entry);
-            eventTrigger.triggers.Add(Exit);
-        }
-        SetCardEvent(m_handPanelSlot);
-    }
-
-    public IEnumerator SelectUnit(CardSlot cardSlot)
-    {
-        bool done = false;
-        m_unitSelectHelper.TurnOffSelectScope();
-        while (!done)
-        {
-            if (cardSlot.s_card.CardData.TargetType != ETargetType.E_NONE)
-            {
-
-            }
-            m_unitSelectHelper.TurnOnSelectPanel();
-            m_unitSelectHelper.KeyInput(cardSlot.s_card.CardData.TargetType);
-            if (m_unitSelectHelper.GetSelector != 401)
-            {
-                m_handPanelSlot.SetCardEvent(cardSlot);
-
-                done = UseCardEvent(cardSlot);
-                if(done)
-                {
-                    m_unitSelectHelper.SetSelector();
-                }
-                else
-                {
-                    m_handPanelSlot.OnMouseCardEvent(cardSlot);
-                }
-            }
-            yield return null;
-        }
-        yield return null;
-    }
-
-    public void GridInit(List<Card> cards, ResourceManager resourceManager, CardPanelSlot cardPanelSlot)
-    {
-        for (int i = 0; i < cards.Count; i++)
-        {
-            CardSlot newSlot = cardPanelSlot.GetObject();
-            newSlot.ReInit(i, cards[i], cards[i].CardData.Cost % 3,
-                resourceManager.Card_Cost(cards[i].CardData.Cost % 3),
-                resourceManager.Card_Image(1001),
-                resourceManager.Card_Frame(cards[i].CardData.Cost % 3)
-                );
-            cardPanelSlot.AddSlot(newSlot);
-            newSlot.Button.transform.localPosition = (new Vector3(0, 0, 0));
-            newSlot.Button.transform.localScale = new Vector3(0.85f, 0.85f, 0.85f);
-
-            // 카드 버튼의 이벤트 트리거 로드
-            EventTrigger EventTrigger = newSlot.Event;
-
-            // 마우스가 버튼 위에 올라가는 이벤트
-            EventTrigger.Entry Entry = new EventTrigger.Entry();
-            Entry.eventID = EventTriggerType.PointerEnter;
-            Entry.callback.AddListener((data) => {
-                cardPanelSlot.OnMouseCardEvent(newSlot);
-            });
-
-            // 마우스가 버튼 위에서 내려가는 이벤트
-            EventTrigger.Entry Exit = new EventTrigger.Entry();
-            Exit.eventID = EventTriggerType.PointerExit;
-            Exit.callback.AddListener((data) => {
-                cardPanelSlot.SetCardEvent(newSlot);
-            });
-
-            EventTrigger.triggers.Add(Entry);
-            EventTrigger.triggers.Add(Exit);
-        }
-    }
-
-    public override void UnitDying(Unit unit)
-    {
-        
-    }
-
-    public bool UseCardEvent(CardSlot cardSlot)
-    {
-        bool result = false;
-        var select = m_unitSelectHelper.GetSelector;
-
-        if (select == 401) return false;
-
-        if (select == 402 && !m_turnManager.IsTurnInputLocked) // 버리기 동작
-        {
-            m_model.UseCard(cardSlot.s_card);
-            UseCard(cardSlot.s_card);
-            m_handPanelSlot.ReleaseObject(cardSlot);
-            m_unitSelectHelper.SetSelector();
-            m_unitSelectHelper.TurnOffSelectPanel();
-            return true;
-        }
-        else if(select == 0)
-        {
-            if (m_masterManager.UseCard(cardSlot.s_card, select))
-            {
-                m_handPanelSlot.ReleaseObject(cardSlot);
-                result = true;
-            }
-        }
-        else
-        {
-            int a = cardSlot.s_card.Unit.IsCharacter ? 1 : -1;
-            int b = cardSlot.s_card.CardData.TargetType == ETargetType.E_ENEMY ? -1 : 1;
-
-            bool thisSkillIsTargetAllies = a * b == 1 ? true : false;
-
-            if (thisSkillIsTargetAllies != (select > 0))
-            {
-                if (m_itIsAWrongSelectTextMessageEnumerator != null) StopCoroutine(m_itIsAWrongSelectTextMessageEnumerator);
-                m_itIsAWrongSelectTextMessageEnumerator = StartCoroutine(ItIsAWrongSelectTextMessage(m_textMessageImage, m_textMessageText));
-
-                return false;
-            }
-
-            if (m_masterManager.UseCard(cardSlot.s_card, select))
-            {
-                m_handPanelSlot.ReleaseObject(cardSlot);
-                result = true;
-            }
-            else
-            {
-                if (m_notEnoughAetherTextMessageEnumerator != null) StopCoroutine(m_notEnoughAetherTextMessageEnumerator);
-                m_notEnoughAetherTextMessageEnumerator = StartCoroutine(NotEnoughAetherTextMessage(m_textMessageImage, m_textMessageText));
-            }
-            m_unitSelectHelper.SetSelector();
-        }
-
-        m_handPanelSlot.SetCardEvent(cardSlot);
-        
-        m_unitSelectHelper.TurnOffSelectPanel();
-
-        m_selectUnitCor = null;
-        cardSlot.s_isReady = false;
-        return result;
-    }
-
-    public IEnumerator NotEnoughAetherTextMessage(Image image, Text text)
-    {
-        float _timer = -0.30f;
-        bool trigger = true;
-        image.color = new Color(0.0f, 0.0f, 0.0f, 1.0f);
-        text.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
-        text.text = "에테르가 부족합니다";
-
-        float t;
-        while (trigger)
-        {
-            _timer += Time.deltaTime;
-            t = Mathf.Clamp01(_timer / 2.0f);
-            float angle = t / 2 * Mathf.PI;
-
-            float at = Mathf.Sin(angle) * Mathf.Sin(angle) * Mathf.Sin(angle);
-            float alpha = Mathf.Lerp(1, 0, at);
-            alpha *= alpha * alpha * alpha * alpha * alpha * alpha;
-            image.color = new Color(0.0f, 0.0f, 0.0f, alpha);
-            text.color = new Color(1.0f, 1.0f, 1.0f, alpha);
-            
-            if (t >= 1.0f)
-            {
-                _timer = 0f;
-                trigger = false;
-            }
-            yield return null;
-        }
-        m_notEnoughAetherTextMessageEnumerator = null;
+        m_collectionDirty = true;
+        if (m_deckGraveyardPanel.activeSelf) RefreshVisibleCollection();
     }
 
     public void TurnInputLockOn()
     {
-        m_handPanelSlot.Synchronization();
-        if (m_selectUnitCor != null)
-        {
-            StopCoroutine(m_selectUnitCor);
-            m_unitSelectHelper.SetSelector();
-            m_unitSelectHelper.TurnOffSelectPanel();
-        }
+        CancelSelection();
     }
 
-    public IEnumerator ItIsAWrongSelectTextMessage(Image image, Text text)
+    private void RefreshCurrentTurnHand()
     {
-        float _timer = -0.30f;
-        bool trigger = true;
-        image.color = new Color(0.0f, 0.0f, 0.0f, 1.0f);
-        text.color = new Color(1.0f, 1.0f, 1.0f, 1.0f);
-        text.text = "잘못된 타겟입니다";
+        // 기존 카드 및 대상 선택 종료
+        CancelSelection();
 
-        float t;
-        while (trigger)
+        Unit currentUnit = m_turnManager != null
+            ? m_turnManager.CurrentTurnUnit
+            : null;
+
+        // 몬스터 턴 또는 유효하지 않은 턴
+        if (currentUnit == null || !currentUnit.IsCharacter)
         {
-            _timer += Time.deltaTime;
-            t = Mathf.Clamp01(_timer / 2.0f);
-            float angle = t / 2 * Mathf.PI;
+            m_handPanelSlot.ClearCards();
+            m_displayedUnit = null;
 
-            float at = Mathf.Sin(angle) * Mathf.Sin(angle) * Mathf.Sin(angle);
-            float alpha = Mathf.Lerp(1, 0, at);
-            alpha *= alpha * alpha * alpha * alpha * alpha * alpha;
-            image.color = new Color(0.0f, 0.0f, 0.0f, alpha);
-            text.color = new Color(1.0f, 1.0f, 1.0f, alpha);
+            return;
+        }
 
-            if (t >= 1.0f)
+        // 캐릭터의 Hand 데이터 조회
+        if (!m_model.Hand.TryGetValue(
+            currentUnit,
+            out var hand))
+        {
+            m_handPanelSlot.ClearCards();
+            m_displayedUnit = null;
+
+            return;
+        }
+
+        // 현재 턴의 캐릭터 카드 표시
+        m_displayedUnit = currentUnit;
+
+        m_handPanelSlot.ReplaceCards(hand);
+    }
+
+    /// <summary>
+    /// 웨이브/유닛 UI 슬롯 재생성 완료 후 외부에서 명시적으로 호출한다.
+    /// 현재 카드를 선택 중이면 먼저 취소한다.
+    /// </summary>
+    public void RefreshUnitSelectionTargets()
+    {
+        CancelSelection();
+        m_unitSelectHelper.RefreshTargets();
+    }
+
+    private void OnHandCardClicked(CardSlot slot)
+    {
+        if (slot == null || slot.Card == null ||
+            m_turnManager.IsTurnInputLocked)
+            return;
+
+        // 동일 카드 재선택 시 선택 취소
+        if (m_selectedSlot == slot)
+        {
+            CancelSelection();
+            return;
+        }
+
+        // 기존 카드 및 대상 선택 취소
+        CancelSelection();
+
+        if (!m_handPanelSlot.SelectCard(slot))
+            return;
+
+        m_selectedSlot = slot;
+
+        m_selectionRoutine = StartCoroutine(
+            SelectionRoutine(slot, slot.Card)
+        );
+    }
+
+    private IEnumerator SelectionRoutine(CardSlot selectedSlot, Card selectedCard)
+    {
+        m_unitSelectHelper.BeginSelection(
+            targetIsCharacter: TargetsCharacters(selectedCard),
+            allowNoTarget: !RequiresTarget(selectedCard));
+
+        while (m_unitSelectHelper.IsSelecting &&
+               m_selectedSlot == selectedSlot && selectedSlot.Card == selectedCard)
+        {
+            if (m_turnManager.IsTurnInputLocked) break;
+
+            m_unitSelectHelper.PollKeyboardInput();
+
+            if (m_unitSelectHelper.TryGetSelection(out UnitSelectResult selection) &&
+                ProcessSelection(selectedSlot, selectedCard, selection))
             {
-                _timer = 0f;
-                trigger = false;
+                break;
             }
             yield return null;
         }
-        m_itIsAWrongSelectTextMessageEnumerator = null;
+
+        // Cleanup without stopping the running coroutine itself.
+        m_selectionRoutine = null;
+        ResetSelectionUI();
     }
 
-    public void SetCardEvent(CardPanelSlot panel)
+    private bool ProcessSelection(CardSlot slot, Card card, UnitSelectResult selection)
     {
-        panel.SetCardEvent();
-    }
-
-    public void SetCardEvent(CardPanelSlot panel, CardSlot cardSlot)
-    {
-        panel.SetCardEvent(cardSlot);
-    }
-
-    private void DeckAndGraveyardGridUpdate()
-    {
-        foreach (var c in m_deckPanelSlot)
+        switch (selection.Type)
         {
-            GridInit(m_model.Deck[c.Key], this.ResourcesManager, c.Value);
+            case EUnitSelectResultType.Discard:
+                if (m_turnManager.IsTurnInputLocked) return false;
+                m_masterManager.DiscardCard(card);
+                m_handPanelSlot.RemoveCard(card);
+                DeckAndGraveyardGridUpdate();
+                return true;
+
+            case EUnitSelectResultType.NoTarget:
+                if (RequiresTarget(card))
+                {
+                    ShowMessage("대상을 선택해야 합니다.");
+                    return false;
+                }
+                return TryReserve(slot, card, null);
+
+            case EUnitSelectResultType.Unit:
+                if (selection.Unit == null || selection.Unit.IsDead ||
+                    selection.Unit.IsCharacter != TargetsCharacters(card))
+                {
+                    ShowMessage("잘못된 대상입니다.");
+                    return false;
+                }
+                return TryReserve(slot, card, selection.Unit);
         }
-        foreach (var c in m_graveyardPanelSlot)
+        return false;
+    }
+
+    private bool TryReserve(CardSlot slot, Card card, Unit target)
+    {
+        // Preserve the existing MasterManager(CardSlot, Unit) contract.
+        // It copies card artwork to its own ReservedPanelSlot BEFORE we release the hand slot.
+        if (!m_masterManager.RequestReservedCard(slot, target))
         {
-            GridInit(m_model.Graveyard[c.Key], this.ResourcesManager, c.Value);
+            ShowMessage("카드를 예약할 수 없습니다.");
+            return false;
         }
+
+        m_handPanelSlot.RemoveCard(card);
+        return true;
+    }
+
+    private static bool RequiresTarget(Card card)
+    {
+        return card.CardData.SelectType != ESelectType.E_NONE &&
+               card.CardData.SelectType != ESelectType.E_SELF;
+    }
+
+    private static bool TargetsCharacters(Card card)
+    {
+        bool isEnemy = card.CardData.SelectType == ESelectType.E_ENEMY;
+        return isEnemy ? !card.Unit.IsCharacter : card.Unit.IsCharacter;
+    }
+
+    private void CancelSelection()
+    {
+        if (m_selectionRoutine != null)
+        {
+            StopCoroutine(m_selectionRoutine);
+            m_selectionRoutine = null;
+        }
+        ResetSelectionUI();
+    }
+
+    private void ResetSelectionUI()
+    {
+        m_selectedSlot = null;
+        m_handPanelSlot.ClearSelection();
+        m_unitSelectHelper.EndSelection();
+    }
+
+    private void OpenCollection()
+    {
+        m_deckGraveyardPanel.SetActive(true);
+        ShowDeck();
+    }
+
+    private void CloseCollection() => m_deckGraveyardPanel.SetActive(false);
+
+    private void ShowDeck()
+    {
+        m_deckPanel.SetActive(true);
+        m_graveyardPanel.SetActive(false);
+        RefreshVisibleCollection();
+    }
+
+    private void ShowGraveyard()
+    {
+        m_deckPanel.SetActive(false);
+        m_graveyardPanel.SetActive(true);
+        RefreshVisibleCollection();
+    }
+
+    private void RefreshVisibleCollection()
+    {
+        if (!m_collectionDirty || !m_deckGraveyardPanel.activeSelf) return;
+
+        // Rebuild both collections once when anything changed; skip this work while closed.
+        foreach (var pair in m_deckPanels)
+            pair.Value.ReplaceCards(m_model.Deck[pair.Key]);
+        foreach (var pair in m_graveyardPanels)
+            pair.Value.ReplaceCards(m_model.Graveyard[pair.Key]);
+        m_collectionDirty = false;
+    }
+
+    private void ShowMessage(string message)
+    {
+        if (m_messageRoutine != null) StopCoroutine(m_messageRoutine);
+        m_messageRoutine = StartCoroutine(MessageRoutine(message));
+    }
+
+    private IEnumerator MessageRoutine(string message)
+    {
+        if (m_textMessageText == null || m_textMessageImage == null) yield break;
+        m_textMessageText.text = message;
+        float time = 0f;
+        const float duration = 1.4f;
+        while (time < duration)
+        {
+            time += Time.unscaledDeltaTime;
+            float alpha = 1f - Mathf.Clamp01(time / duration);
+            m_textMessageImage.color = new Color(0f, 0f, 0f, alpha);
+            m_textMessageText.color = new Color(1f, 1f, 1f, alpha);
+            yield return null;
+        }
+        m_messageRoutine = null;
+    }
+
+    private void OnDisable()
+    {
+        if (m_initialized && m_turnManager != null)
+            CancelSelection();
+    }
+
+    /// <summary>
+    /// 전투 UI가 종료될 때 명시적으로 호출한다. 씬 제거 이벤트에 의존하지 않는다.
+    /// 씬을 재사용해 새 전투를 시작한다면 UI 패널의 DataInitialize도 별도로 재구성해야 한다.
+    /// </summary>
+    public void Release()
+    {
+        if (!m_initialized) return;
+
+        CancelSelection();
+        m_unitSelectHelper.Release();
+
+        if (m_handPanelSlot != null)
+            m_handPanelSlot.CardClicked -= OnHandCardClicked;
+        if (m_viewDeckButton != null)
+            m_viewDeckButton.onClick.RemoveListener(OpenCollection);
+        if (m_closeCardPanelButton != null)
+            m_closeCardPanelButton.onClick.RemoveListener(CloseCollection);
+        if (m_selectDeckButton != null)
+            m_selectDeckButton.onClick.RemoveListener(ShowDeck);
+        if (m_selectGraveyardButton != null)
+            m_selectGraveyardButton.onClick.RemoveListener(ShowGraveyard);
+
+        if (m_messageRoutine != null)
+        {
+            StopCoroutine(m_messageRoutine);
+            m_messageRoutine = null;
+        }
+        m_initialized = false;
     }
 }

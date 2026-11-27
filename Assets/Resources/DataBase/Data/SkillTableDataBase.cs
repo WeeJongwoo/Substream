@@ -11,20 +11,23 @@ public class SkillTableData
     public int ID;
     public ESkillType SkillType;
     public EPresentationType PresentationType;
+    public EPresentationGroupType PresentationGroupType;
 
-    public ESkillTrigger Trigger;
+    public EValueSource TriggerConditionSource;
     public ETargetType TriggerTargetType;
+    public ETriggerCompareType TriggerCompareType;
     public int TriggerConditionValue;
 
-    public EStatSource SkillSource;
     public ETargetType SkillSourceTargetType;
+    public EStatSource SkillSource;
     public float EffectValue;
     public float UpgradeValue;
     public bool IsFixed;
     public int HitCount;
 
-    public EScaleType ScaleType;
-    public ETargetType ScaleTypeTargetType;
+    public ETargetType ScaleTargetType;
+    public EScaleApplyType ScaleApplyType;
+    public EValueSource ScaleType;
     public float ScaleFactor;
     public int ScaleLimit;
 
@@ -33,10 +36,27 @@ public class SkillTableData
     public int RoundDuration;
     public int TurnDuration;
 
-    public bool RefreshTarget;
-    public ETargetType TargetType;
+    public EAnchorResolveType AnchorResolveType;
+    public bool ConditionIsHighest;
+    public EStatSource ConditionStat;
+    public bool ConditionTargetIsAlies;
+    public bool SaveAnchor;
+
+    public ETargetResolveMode TargetResolveMode;
+    public ETargetRuleSource TargetRuleSource;
+    public bool TargetTeamScope;
+    public ETargetRuleOperation TargetRuleOperation;
+
+    public int TargetRange;
     public int TargetCount;
+    public bool SaveTarget;
+
     public EStatSource TargetStatSource;
+
+    public SkillTableData Clone()
+    {
+        return (SkillTableData)MemberwiseClone();
+    }
 }
 
 [System.Serializable]
