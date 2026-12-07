@@ -43,16 +43,16 @@ public class FlowRecorder
         m_allResultRecorder[^1][^1].Add(CreateRecord(flow));
     }
 
-    public void SetTurn()
+    public void OnTurnEnd()
     {
         var newTurn = new List<FlowRecord>();
         m_allResultRecorder[^1].Add(newTurn);
     }
 
-    public void SetRound()
+    public void OnRoundEnd()
     {
-        var newRound = new List<List<FlowRecord>>();
-        newRound.Add(new List<FlowRecord>());
+        var newRound = new List<List<FlowRecord>>{new List<FlowRecord>()};
+
         m_allResultRecorder.Add(newRound);
     }
 
@@ -66,19 +66,6 @@ public class FlowRecorder
         switch (flow.Input)
         {
             case CardAbilityFlowInput input:
-                record.Source.SourceType = EFlowSourceType.E_UNIT;
-
-                record.Source.Unit = new UnitRecordInfo
-                {
-                    UnitID = input.CasterUnit.IngameUnitID(),
-                    Position = input.CasterUnit.Position,
-                    IsCharacter = input.CasterUnit.IsCharacter
-                };
-
-                record.Source.CardID = input.CasterCard.CardData.ID;
-                break;
-
-            case SkillAbilityFlowInput input:
                 record.Source.SourceType = EFlowSourceType.E_UNIT;
 
                 record.Source.Unit = new UnitRecordInfo
@@ -111,6 +98,9 @@ public class FlowRecorder
                 break;
 
             case RoundEndFlowInput:
+                record.Source.SourceType = EFlowSourceType.E_SYSTEM;
+                break;
+            case ReservationCancelFlowInput:
                 record.Source.SourceType = EFlowSourceType.E_SYSTEM;
                 break;
         }

@@ -1,0 +1,807 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 646178042c47bd247943762e414e88a6, type: 3}
+  m_Name: CardTableDataBase
+  m_EditorClassIdentifier: 
+  CardTableList:
+  - ID: 0
+    Name: DEFAULT
+    ActionCategory: 0
+    CardRarity: 0
+    Cost: 0
+    SelectType: 0
+    CardText: 
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1
+    Name: "\uAC04\uC12D"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 25
+    SelectType: 1
+    CardText: "\uB300\uC0C1\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C 4 \uBD80\uC5EC\uD55C\uB2E4.
+      \uC790\uC2E0\uC758 \uBC29\uC5B4\uAD6C \uAD00\uD1B5\uB825 3%\uB97C \uD68D\uB4DD\uD55C\uB2E4."
+    SkillID: 65000000660000006700000068000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 2
+    Name: "\uC2DC\uC2A4\uD15C \uAC04\uC12D"
+    ActionCategory: 6
+    CardRarity: 3
+    Cost: 40
+    SelectType: 1
+    CardText: "\uC9C0\uC815\uD55C \uC801 1\uBA85\uC5D0\uAC8C 5\uD134\uAC04, \uACF5\uACA9\uB825,
+      \uBC29\uC5B4\uB825\uC744 15% \uAC10\uC18C, \uC18D\uB3C4\uB97C 3\uAC10\uC18C"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 3
+    Name: "\uB85D\uC628"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 30
+    SelectType: 4
+    CardText: "3\uD134 \uAC04 \uB3C4\uBC1C \uC0C1\uD0DC \uD68D\uB4DD, \uC790\uC2E0\uC758
+      \uBC29\uC5B4\uB825 15% \uC99D\uAC00"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 4
+    Name: "\uC804\uB825 \uC7AC\uC815\uBE44"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 50
+    SelectType: 2
+    CardText: "\uC544\uAD70 \uC804\uCCB4\uC5D0 \uACF5\uACA9\uB825\uC758 100% \uCCB4\uB825
+      \uD68C\uBCF5, \uC5D0\uD14C\uB974 3\uD68C\uBCF5, \uD30C\uD2F0 \uC804\uCCB4 \uC2A4\uD0AC
+      \uC0AC\uC6A9 \uC694\uAD6C\uCE58 10%\uAC10\uC18C"
+    SkillID: 00000000
+    Sound: 
+  - ID: 5
+    Name: "\uAC01\uC131"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 70
+    SelectType: 4
+    CardText: "1\uB77C\uC6B4\uB4DC\uAC04 \uCE58\uBA85\uD0C0 \uD655\uB960 100% \uC99D\uAC00,
+      \uC18D\uB3C4, \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9 15\uC99D\uAC00.\"\" "
+    SkillID: f5010000f6010000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1001
+    Name: DEFAULT
+    ActionCategory: 0
+    CardRarity: 0
+    Cost: 0
+    SelectType: 0
+    CardText: 
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1101
+    Name: "\uD0C0\uACA9"
+    ActionCategory: 2
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 45%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD78C\uB2E4."
+    SkillID: 15ae0100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1102
+    Name: "\uD729\uC4F8\uAE30"
+    ActionCategory: 2
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC801 \uC804\uCCB4\uC5D0 \uACF5\uACA9\uB825\uC758 20%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD78C\uB2E4."
+    SkillID: 79ae0100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1111
+    Name: "\uC624\uBC84\uD074\uB7ED"
+    ActionCategory: 2
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 55%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD788\uACE0, \uC624\uBC84\uB85C\uB4DC\uB97C 2 \uD68D\uB4DD\uD55C\uB2E4."
+    SkillID: fdb10100feb10100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1112
+    Name: "\uAC15\uC81C \uC8FC\uC785"
+    ActionCategory: 2
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 55%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD788\uACE0, \uB300\uC0C1\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C
+      2 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: fdb1010061b20100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1113
+    Name: "\uCDA9\uACA9\uD30C"
+    ActionCategory: 3
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801 \uC804\uCCB4\uC5D0 \uACF5\uACA9\uB825\uC758 30%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD788\uACE0, \uC790\uC2E0\uACFC \uB300\uC0C1\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C
+      1 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: c5b20100c6b20100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1121
+    Name: "\uCD9C\uB825 \uAC15\uD654"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uCD5C\uB300 \uCCB4\uB825\uC758 10%\uC5D0 \uD574\uB2F9\uD558\uB294
+      \uCCB4\uB825\uC744 \uC0AC\uC6A9\uD558\uACE0 \uC624\uBC84\uB85C\uB4DC\uB97C
+      3 \uD68D\uB4DD\uD55C\uB2E4. \uC18D\uB3C4 1\uACFC \uACF5\uACA9\uB825\uACFC \uBC29\uC5B4\uB825\uC774
+      5% \uC0C1\uC2B9\uD55C\uB2E4."
+    SkillID: e5b50100e6b50100e7b50100e8b50100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1122
+    Name: "\uB0C9\uAC01 \uD504\uB85C\uD1A0\uCF5C"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uCD5C\uB300 \uCCB4\uB825\uC758 5%\uB97C \uD68C\uBCF5\uD55C\uB2E4.
+      \uC624\uBC84\uB85C\uB4DC 2\uB97C \uC18C\uBAA8\uD560 \uC218 \uC788\uB2E4\uBA74,
+      \uCD94\uAC00\uB85C \uCD5C\uB300 \uCCB4\uB825\uC758 10%\uB97C \uD68C\uBCF5\uD558\uACE0
+      \uACF5\uACA9\uB825\xB7\uBC29\uC5B4\uB825 6%, \uC18D\uB3C4 1\uC774 \uAC10\uC18C\uD55C\uB2E4."
+    SkillID: 49b601004ab601004bb601004cb601004db60100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1123
+    Name: "\uAC15\uC81C \uC5ED\uB958"
+    ActionCategory: 2
+    CardRarity: 3
+    Cost: 3
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 90% \uD53C\uD574\uB97C
+      \uC785\uD788\uACE0, \uC624\uBC84\uB85C\uB4DC\uB97C \uCD5C\uB300 4 \uD761\uC218\uD55C\uB2E4.
+      \uD761\uC218\uC5D0 \uC131\uACF5\uD558\uBA74 \uC18D\uB3C4 1\uACFC \uACF5\uACA9\uB825\uACFC
+      \uBC29\uC5B4\uB825\uC774 5% \uC0C1\uC2B9\uD55C\uB2E4."
+    SkillID: adb60100aeb60100afb60100b0b60100b1b60100b2b60100b1b60100b2b60100b1b60100b2b60100b1b60100b2b60100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1124
+    Name: "\uC591\uC790 \uBD95\uD574"
+    ActionCategory: 2
+    CardRarity: 3
+    Cost: 4
+    SelectType: 3
+    CardText: "\uC801 \uC804\uCCB4\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 80% \uD53C\uD574\uB97C
+      \uC785\uD788\uACE0 \uC624\uBC84\uB85C\uB4DC 4\uB97C \uBD80\uC5EC\uD55C\uB2E4.
+      \uC624\uBC84\uB85C\uB4DC 2\uB97C \uC18C\uBAA8\uD560 \uC218 \uC788\uB2E4\uBA74,
+      \uC790\uC2E0\uACFC \uBAA8\uB4E0 \uB300\uC0C1\uC758 \uBC29\uC5B4\uB825\uC774
+      \uC601\uAD6C\uC801\uC73C\uB85C 10% \uAC10\uC18C\uD55C\uB2E4."
+    SkillID: 11b7010012b7010013b70100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1131
+    Name: "\uB9AC\uBBF8\uD2B8 \uBE0C\uB808\uC774\uD06C"
+    ActionCategory: 2
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 80% \uD53C\uD574\uB97C
+      \uC785\uD78C\uB2E4. \uC624\uBC84\uB85C\uB4DC 2\uB97C \uC18C\uBAA8\uD560 \uC218
+      \uC788\uB2E4\uBA74, \uBCF4\uC720\uD55C \uC624\uBC84\uB85C\uB4DC 1\uB2F9 \uACF5\uACA9\uB825\uC758
+      8%\uB9CC\uD07C \uCD94\uAC00 \uD53C\uD574\uB97C \uC785\uD788\uACE0 \uC624\uBC84\uB85C\uB4DC\uB97C
+      2 \uC18C\uBAA8\uD55C\uB2E4."
+    SkillID: cdb90100ceb90100cfb90100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1132
+    Name: "\uC624\uBC84\uB85C\uB4DC \uB808\uC870\uB10C\uC2A4"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 4
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 20% \uD53C\uD574\uB97C
+      5\uD68C \uC785\uD788\uACE0 \uC624\uBC84\uB85C\uB4DC\uB97C 2\uBD80\uC5EC\uD55C\uB2E4.
+      \uC624\uBC84\uB85C\uB4DC 2\uB97C \uC18C\uBAA8 \uD560 \uC218 \uC788\uB2E4\uBA74,
+      (\uC790\uC2E0\uC758 \uC624\uBC84\uB85C\uB4DC \uC218(\uCD5C\uB30010) + \uB300\uC0C1\uC758
+      \uC624\uBC84\uB85C\uB4DC \uC218(\uCD5C\uB300 10)) \uBC88 \uB79C\uB364 \uB300\uC0C1\uC5D0\uAC8C
+      \uACF5\uBA85 \uACF5\uACA9\uC744 \uAC00\uD574 \uACF5\uACA9\uB825\uC758 20% \uD53C\uD574\uC640
+      \uC624\uBC84\uB85C\uB4DC 1\uC744 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: 31ba010032ba010033ba010034ba0100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1133
+    Name: "\uC5D0\uD14C\uB974 \uBE14\uB808\uC774\uB4DC"
+    ActionCategory: 2
+    CardRarity: 3
+    Cost: 5
+    SelectType: 3
+    CardText: "\uC801 1\uAE30\uC5D0 \uACF5\uACA9\uB825\uC758 (150% + \uBCF4\uC720\uD55C
+      \uC624\uBC84\uB85C\uB4DC \uB2F9 15%)\uC758 \uD53C\uD574\uB97C \uC785\uD78C\uB2E4."
+    SkillID: 95ba0100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1134
+    Name: "\uC5D4\uB4DC\uD3EC\uC778\uD2B8"
+    ActionCategory: 2
+    CardRarity: 3
+    Cost: 6
+    SelectType: 3
+    CardText: "\uC801 1\uAE30\uC5D0 \uACF5\uACA9\uB825\uC758 (120% + \uC790\uC2E0\uC774
+      \uBCF4\uC720\uD55C \uC624\uBC84\uB85C\uB4DC\uB2F9 10%)\uC758 \uACE0\uC815 \uD53C\uD574\uB97C
+      \uC785\uD788\uACE0 \uB300\uC0C1\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C
+      4 \uBD80\uC5EC\uD55C\uB2E4. \uB300\uC0C1\uC758 \uC624\uBC84\uB85C\uB4DC 1\uB2F9(\uCD5C\uB300
+      10) \uB300\uC0C1 \uCD5C\uB300 \uCCB4\uB825\uC758 2%\uB9CC\uD07C \uCD94\uAC00
+      \uD53C\uD574\uB97C \uC785\uD78C\uB2E4. \uC790\uC2E0\uC758 \uC624\uBC84\uB85C\uB4DC\uB97C
+      8\uC18C\uBAA8\uD55C\uB2E4."
+    SkillID: f9ba0100faba0100fbba0100
+    Sound: "\uC5C6\uC74C"
+  - ID: 1201
+    Name: "\uC0AC\uACA9 \uB4DC\uB860"
+    ActionCategory: 6
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uB4DC\uB860\uC73C\uB85C \uC57D\uD558\uAC8C \uACF5\uACA9"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1202
+    Name: "\uAE34\uAE09 \uBC29\uBCBD"
+    ActionCategory: 1
+    CardRarity: 1
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC5D0\uAC8C \uC274\uB4DC \uC81C\uACF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1203
+    Name: "\uCFE8\uB7ED \uB2E4\uC6B4"
+    ActionCategory: 5
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC801\uAD70\uC5D0\uAC8C \uC18D\uB3C4 \uAC10\uC18C \uBD80\uC5EC"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1204
+    Name: "\uAC15\uC81C \uACFC\uBD80\uD558"
+    ActionCategory: 6
+    CardRarity: 2
+    Cost: 2
+    SelectType: 1
+    CardText: "\uB300\uC0C1\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC \uBD80\uC5EC, \uCD5C\uB300
+      \uCCB4\uB825 \uBE44\uB840 \uACE0\uC815 \uD53C\uD574"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1211
+    Name: "\uB124\uD2B8\uC6CC\uD06C \uACFC\uBD80\uD558"
+    ActionCategory: 6
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801\uAD70 \uC804\uCCB4\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C
+      \uBD80\uC5EC"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1212
+    Name: "\uBCD1\uB82C \uD504\uB85C\uD1A0\uCF5C"
+    ActionCategory: 6
+    CardRarity: 2
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC544\uAD70 \uC804\uCCB4\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C
+      \uBD80\uC5EC\uD558\uACE0 \uACF5\uACA9\uB825 \uC99D\uAC00"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1213
+    Name: "\uC9C4\uB2E8 \uD504\uB85C\uD1A0\uCF5C"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC \uC218\uC5D0 \uBE44\uB840\uD574
+      \uC274\uB4DC \uBD80\uC5EC"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1214
+    Name: "\uC6B0\uD68C \uD504\uB85C\uD1A0\uCF5C"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC \uC218\uC5D0 \uBE44\uB840\uD574
+      \uBC29\uC5B4\uAD6C \uAD00\uD1B5\uB825 \uBD80\uC5EC"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1221
+    Name: "\uB370\uB4DC\uB77D"
+    ActionCategory: 5
+    CardRarity: 3
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801\uAD70\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC \uC218\uC5D0 \uBE44\uB840\uD574
+      \uC18D\uB3C4 2 \uAC10\uC18C(\uD574\uB2F9 \uD6A8\uACFC\uB85C \uB3D9\uC77C \uB300\uC0C1\uC5D0\uAC8C
+      \uC911\uCCA9 \uBD88\uAC00\uB2A5)"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1222
+    Name: "\uC624\uBC84\uB85C\uB4DC \uCE90\uC2A4\uCF00\uC774\uB4DC "
+    ActionCategory: 5
+    CardRarity: 3
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801\uAD70 \uC804\uCCB4\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C
+      \uBD80\uC5EC, \uB300\uC0C1\uC774 \uC624\uBC84\uB85C\uB4DC\uB97C \uAC00\uC9C0\uACE0
+      \uC788\uB2E4\uBA74 \uC624\uBC84\uB85C\uB4DC \uCD94\uAC00 \uBD80\uC5EC"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1223
+    Name: "\uD504\uB85C\uC138\uC2A4 \uC9C0\uC5F0"
+    ActionCategory: 5
+    CardRarity: 3
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801\uAD70 \uC804\uCCB4\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC \uC218\uC5D0
+      \uBE44\uB840\uD574 \uC18D\uB3C4 1 \uAC10\uC18C(\uD574\uB2F9 \uD6A8\uACFC\uB85C
+      \uB3D9\uC77C \uB300\uC0C1\uC5D0\uAC8C \uC911\uCCA9 \uBD88\uAC00\uB2A5)"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1231
+    Name: "\uB9AC\uBBF8\uD130 \uD574\uC81C"
+    ActionCategory: 5
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC\uB97C \uB2E4\uB7C9
+      \uBD80\uC5EC, \uACF5\uACA9\uB825\uACFC \uBC29\uC5B4\uAD6C \uAD00\uD1B5\uB825
+      \uD06C\uAC8C \uC99D\uAC00"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1232
+    Name: "\uACFC\uBD80\uD558 \uCD5C\uC801\uD654"
+    ActionCategory: 5
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC5D0\uAC8C \uC624\uBC84\uB85C\uB4DC \uC218\uC5D0 \uBE44\uB840\uD574
+      \uACF5\uACA9\uB825\uACFC \uBC29\uC5B4\uAD6C \uAD00\uD1B5\uB825 \uD06C\uAC8C
+      \uC99D\uAC00, \uBC1B\uB294 \uD53C\uD574 \uC99D\uAC00"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1233
+    Name: "\uC751\uAE09 \uBC29\uC804"
+    ActionCategory: 5
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC544\uAD70 \uD558\uB098\uC758 \uBAA8\uB4E0 \uC624\uBC84\uB85C\uB4DC\uB97C
+      \uC81C\uAC70\uD558\uACE0 \uC274\uB4DC\uB97C \uC81C\uACF5\uD558\uACE0 \uCCB4\uB825\uC744
+      \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1301
+    Name: "\uC9C4\uC555"
+    ActionCategory: 4
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801 \uD558\uB098\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 100%\uC758
+      \uD53C\uD574\uB97C \uC785\uD78C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1302
+    Name: "\uC785\uC790 \uBC29\uBCBD"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC5D0\uAC8C \uBC29\uC5B4\uB825\uC758 120%\uB9CC\uD07C
+      \uC2E4\uB4DC\uB97C \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1303
+    Name: "\uC5D0\uD14C\uB974 \uD68C\uBCF5\uC81C"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC758 \uCCB4\uB825\uC744 \uBC29\uC5B4\uB825\uC758 25%\uB9CC\uD07C
+      \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1304
+    Name: "\uAC15\uC81C \uC9C4\uC555"
+    ActionCategory: 4
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801 \uD558\uB098\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 120%\uC758
+      \uD53C\uD574\uB97C \uC785\uD788\uACE0, \uBCF8\uC778\uC774 [\uB3C4\uBC1C] \uC0C1\uD0DC\uC77C
+      \uACBD\uC6B0 \uBCF8\uC778\uC758 \uC783\uC740 \uCCB4\uB825\uC758 5%\uB97C \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1305
+    Name: "\uBC00\uC9D1 \uBC29\uD638"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC5D0\uAC8C \uBC29\uC5B4\uB825\uC758 100%\uB9CC\uD07C
+      \uC2E4\uB4DC\uB97C \uBD80\uC5EC\uD558\uACE0, [\uB3C4\uBC1C] \uC0C1\uD0DC\uC77C
+      \uACBD\uC6B0 \uC544\uAD70 \uC804\uCCB4\uC758 \uCCB4\uB825\uC744 \uBC29\uC5B4\uB825\uC758
+      10%\uB9CC\uD07C \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1306
+    Name: "\uACBD\uACC4 \uD0DC\uC138"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC758 \uCCB4\uB825\uC744 \uBC29\uC5B4\uB825\uC758 20%\uB9CC\uD07C
+      \uD68C\uBCF5\uD558\uACE0, [\uB3C4\uBC1C] \uC0C1\uD0DC\uC77C \uACBD\uC6B0 \uC2A4\uD0AC
+      \uAC8C\uC774\uC9C0\uB97C 10% \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1307
+    Name: "\uBC29\uD328 \uAC00\uACA9"
+    ActionCategory: 4
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801 \uD558\uB098\uC5D0\uAC8C \uBC29\uC5B4\uB825\uC758 140%\uC758
+      \uD53C\uD574\uB97C \uC785\uD78C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1308
+    Name: "\uC800\uC9C0\uC120"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "2\uD134\uAC04 \uBCF8\uC778\uC758 \uBC29\uC5B4\uB825\uC774 20% \uC99D\uAC00\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1309
+    Name: "\uC804\uD658 : \uC5ED\uC7A5"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC5D0\uAC8C \uBC29\uC5B4\uB825\uC758 70%\uB9CC\uD07C
+      \uC5D0\uD14C\uB974 \uC5ED\uC7A5\uC744 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1310
+    Name: "\uAC15\uD589\uB3CC\uD30C"
+    ActionCategory: 4
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uC801 \uD558\uB098\uC5D0\uAC8C \uBC29\uC5B4\uB825\uC758 100%\uC758
+      \uD53C\uD574\uB97C \uC785\uD78C\uB2E4. \uBCF8\uC778\uC5D0\uAC8C \uC5D0\uD14C\uB974
+      \uC5ED\uC7A5\uC774 \uC874\uC7AC\uD55C\uB2E4\uBA74 \uD604\uC7AC \uC5D0\uD14C\uB974
+      \uC5ED\uC7A5 \uC218\uCE58\uC758 50%\uB9CC\uD07C \uCD94\uAC00 \uD53C\uD574\uB97C
+      \uC785\uD78C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1311
+    Name: "\uC5ED\uC7A5 \uBC29\uCD9C"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uBCF8\uC778\uC758 \uC5D0\uD14C\uB974 \uC5ED\uC7A5\uC744 \uC81C\uAC70\uD558\uACE0,
+      \uBAA8\uB4E0 \uC801\uC5D0\uAC8C \uC81C\uAC70\uD55C \uC218\uCE58\uC758 60%\uB9CC\uD07C
+      \uD53C\uD574\uB97C \uC785\uD78C\uB2E4. \uC5D0\uD14C\uB974 \uC5ED\uC7A5\uC774
+      \uC874\uC7AC\uD558\uC9C0 \uC54A\uB294\uB2E4\uBA74 \uD6A8\uACFC\uB294 \uBC1C\uC0DD\uD558\uC9C0
+      \uC54A\uB294\uB2E4"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1312
+    Name: "\uD55C\uACC4 \uC804\uD658"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC758 \uCCB4\uB825 30%\uAC00 \uAC10\uC18C\uD558\uACE0
+      \uAC10\uC18C\uD55C \uC218\uCE58\uB9CC\uD07C \uC5D0\uD14C\uB974 \uC5ED\uC7A5\uC73C\uB85C
+      \uC804\uD658\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1313
+    Name: "\uC9D1\uACB0"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 2
+    SelectType: 2
+    CardText: "\uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C \uBCF8\uC778 \uBC29\uC5B4\uB825\uC758
+      30%\uB9CC\uD07C \uC5D0\uD14C\uB974 \uC5ED\uC7A5\uC744 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1401
+    Name: "\uBCF4\uC870 \uCDA9\uC804"
+    ActionCategory: 3
+    CardRarity: 1
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85 \uC18C\uB7C9 \uC2A4\uD0AC \uAC8C\uC774\uC9C0
+      \uD68C\uBCF5 "
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1402
+    Name: "\uC751\uAE09 \uC218\uB9AC"
+    ActionCategory: 3
+    CardRarity: 1
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85 \uC18C\uB7C9 \uCCB4\uB825 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1403
+    Name: "\uC784\uC2DC \uC7A5\uAC11"
+    ActionCategory: 3
+    CardRarity: 1
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85 \uC18C\uB7C9 \uC274\uB4DC \uC81C\uACF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1404
+    Name: "\uACF5\uAD6C\uD568 \uD22C\uCC99"
+    ActionCategory: 3
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC804\uCCB4 \uACF5\uACA9, \uC790\uC2E0 \uC2A4\uD0AC \uAC8C\uC774\uC9C0
+      \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1411
+    Name: "\uC790\uAC00 \uCDA9\uC804"
+    ActionCategory: 3
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uC790\uC2E0\uC758 \uC2A4\uD0AC \uAC8C\uC774\uC9C0 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1412
+    Name: "\uD3ED\uBC1C \uACF5\uAD6C\uD568"
+    ActionCategory: 3
+    CardRarity: 2
+    Cost: 2
+    SelectType: 3
+    CardText: "\uD3ED\uBC1C \uACF5\uAD6C\uD568 \uB358\uC838 \uC804\uCCB4 \uACF5\uACA9,
+      \uC790\uC2E0 \uC2A4\uD0AC \uAC8C\uC774\uC9C0 \uC18C\uB7C9 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1413
+    Name: "\uBE44\uC0C1 \uBC1C\uC804"
+    ActionCategory: 3
+    CardRarity: 2
+    Cost: 2
+    SelectType: 4
+    CardText: "\uC5D0\uD14C\uB974 1\uC0AC\uC6A9, 2\uD68C\uBCF5, \uC790\uC2E0\uC758
+      \uC18D\uB3C4 1\uD134\uAC04 \uAC10\uC18C"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1421
+    Name: "\uC7AC\uAC00\uB3D9 \uC9C0\uC6D0"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC758 \uCCB4\uB825 \uBC0F \uC2A4\uD0AC \uAC8C\uC774\uC9C0
+      \uC18C\uB7C9 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1422
+    Name: "\uAE34\uAE09 \uC815\uBE44"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC544\uAD70\uC5D0 \uC274\uB4DC \uBD80\uC5EC, \uC77C\uC815 \uCCB4\uB825
+      \uC774\uD558\uBA74 \uCCB4\uB825 \uBC0F \uC2A4\uD0AC \uAC8C\uC774\uC9C0 \uC18C\uB7C9
+      \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1423
+    Name: "\uC804\uB825 \uC6B0\uD68C"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC5D0\uD14C\uB974 2\uC0AC\uC6A9, 1\uD68C\uBCF5, \uC544\uAD70\uC5D0\uAC8C
+      \uC274\uB4DC \uBD80\uC5EC, \uC2A4\uD0AC\uAC8C\uC774\uC9C0 \uC18C\uB7C9 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1424
+    Name: "\uBCD1\uB82C \uCDA9\uC804"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC5D0\uD14C\uB974 3\uC0AC\uC6A9, 2\uD68C\uBCF5, \uC544\uAD70 \uC804\uCCB4
+      \uC2A4\uD0AC \uAC8C\uC774\uC9C0 \uC18C\uB7C9 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1431
+    Name: "\uBC29\uBCBD \uC804\uAC1C"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC5D0\uD14C\uB974 2\uC0AC\uC6A9, 1\uD68C\uBCF5, \uC544\uAD70 \uC804\uCCB4
+      \uC274\uB4DC \uBD80\uC5EC "
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1432
+    Name: "\uC77C\uAD04 \uC815\uBE44"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC5D0\uD14C\uB974 2\uC0AC\uC6A9, 1\uD68C\uBCF5, \uC544\uAD70 \uC804\uCCB4
+      \uCCB4\uB825 \uBD80\uC5EC "
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1433
+    Name: "\uC911\uC7A5\uAC11 \uBCF4\uAC15"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC5D0\uD14C\uB974 3\uC0AC\uC6A9, 2\uD68C\uBCF5, \uB2E8\uC77C \uC544\uAD70\uC758
+      \uC0C1\uB2F9\uB7C9\uC758 \uC274\uB4DC \uBD80\uC5EC"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1434
+    Name: "\uC644\uC804 \uC218\uBCF5"
+    ActionCategory: 3
+    CardRarity: 3
+    Cost: 2
+    SelectType: 2
+    CardText: "\uC5D0\uD14C\uB974 3\uC0AC\uC6A9, 2\uD68C\uBCF5, \uB2E8\uC77C \uC544\uAD70\uC758
+      \uC0C1\uB2F9\uB7C9\uC758 \uCCB4\uB825 \uD68C\uBCF5"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1501
+    Name: "\uCE58\uC720"
+    ActionCategory: 1
+    CardRarity: 1
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85\uC758 \uCCB4\uB825\uC744 \uACF5\uACA9\uB825\uC758
+      20%\uB9CC\uD07C \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1502
+    Name: "\uBCF4\uD638"
+    ActionCategory: 1
+    CardRarity: 1
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85\uC5D0\uAC8C \uBCF8\uC778 \uACF5\uACA9\uB825\uC758
+      20%\uB9CC\uD07C \uBCF4\uD638\uB9C9\uC744 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1503
+    Name: "\uC5D0\uD14C\uB974 \uD0C4\uD658"
+    ActionCategory: 1
+    CardRarity: 1
+    Cost: 1
+    SelectType: 3
+    CardText: "\uC801 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 40%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD78C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1511
+    Name: "\uC591\uC790\uD654"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 1
+    SelectType: 4
+    CardText: "\uC5D0\uD14C\uB974\uB97C 2 \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1512
+    Name: "\uAC00\uC18D"
+    ActionCategory: 1
+    CardRarity: 1
+    Cost: 2
+    SelectType: 2
+    CardText: "\uBCF8\uC778\uC758 \uC18D\uB3C4\uB97C 1\uC99D\uAC00\uC2DC\uD0A4\uACE0,
+      \uBAA8\uB4E0 \uC544\uAD70\uC758 \uC18D\uB3C4\uB97C 1\uC99D\uAC00\uC2DC\uD0A8\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1513
+    Name: "\uB3D9\uAE30\uD654"
+    ActionCategory: 1
+    CardRarity: 1
+    Cost: 1
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC758 \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9\uC774 1 \uC99D\uAC00\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1514
+    Name: "\uC7AC\uAD6C\uC131"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85\uC744 \uACF5\uACA9\uB825\uC758 20% + \uC5D0\uD14C\uB974
+      \uD68C\uBCF5\uB7C9\uC758 2000%\uB9CC\uD07C \uD68C\uBCF5\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1515
+    Name: "\uC591\uC790 \uC7A5\uBCBD"
+    ActionCategory: 1
+    CardRarity: 2
+    Cost: 1
+    SelectType: 2
+    CardText: "\uC544\uAD70 1\uBA85\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 20% + \uC5D0\uD14C\uB974
+      \uD68C\uBCF5\uB7C9\uC758 2000%\uB9CC\uD07C \uBCF4\uD638\uB9C9\uC744 \uBD80\uC5EC\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1516
+    Name: "\uC624\uBC84\uD074\uB7ED"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 3
+    SelectType: 0
+    CardText: "\uCD5C\uB300 \uC5D0\uD14C\uB974 \uBCF4\uC720\uB7C9\uC744 1 \uC99D\uAC00\uC2DC\uD0A8\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1521
+    Name: "\uD30C\uB3D9 \uBD95\uAD34"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 2
+    SelectType: 3
+    CardText: "\uCD5C\uB300 \uCCB4\uB825\uC758 10%\uC640 \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9
+      1\uC744 \uC18C\uBE44\uD558\uACE0, \uC9C0\uC815\uD55C \uC720\uB2DB\uC5D0\uAC8C
+      \uACF5\uACA9\uB825\uC758 85%\uC758 \uD53C\uD574\uB97C \uC785\uD788\uACE0, \uD6C4\uBC29
+      \uB450 \uC720\uB2DB\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 50%\uC758 \uD53C\uD574\uB97C
+      \uC785\uD78C\uB2E4. \uBAA8\uB4E0 \uD53C\uD574\uB7C9\uC740 \uC5D0\uD14C\uB974
+      \uD68C\uBCF5\uB7C9 * 3%\uB9CC\uD07C \uC99D\uD3ED\uB41C\uB2E4.(\uCCB4\uB825\uC740
+      1\uC774\uD558\uB85C \uB0B4\uB824\uAC00\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.)"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1522
+    Name: "\uC9D1\uC911\uD3EC\uD654"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 2
+    SelectType: 3
+    CardText: "\uCD5C\uB300 \uCCB4\uB825\uC758 10%\uC640 \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9
+      1\uC744 \uC18C\uBE44\uD558\uACE0, \uC9C0\uC815\uD55C \uC720\uB2DB\uC5D0\uAC8C
+      \uACF5\uACA9\uB825\uC758 55%\uC758 \uD53C\uD574\uB97C 3\uBC88 \uC785\uD78C\uB2E4.
+      \uBAA8\uB4E0 \uD53C\uD574\uB7C9\uC740 \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9
+      * 3%\uB9CC\uD07C \uC99D\uD3ED\uB41C\uB2E4.(\uCCB4\uB825\uC740 1\uC774\uD558\uB85C
+      \uB0B4\uB824\uAC00\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.)"
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1531
+    Name: "\uC21C\uD658 \uAC00\uC18D"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 1
+    SelectType: 4
+    CardText: "\uBCF8\uC778\uC758 \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9\uC774 7\uD134
+      \uAC04 5 \uC99D\uAC00\uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"
+  - ID: 1532
+    Name: "\uC5D0\uD14C\uB974 \uD3EC\uACA9"
+    ActionCategory: 1
+    CardRarity: 3
+    Cost: 2
+    SelectType: 3
+    CardText: "\uACF5\uACA9\uB825\uC758 20%\uB85C \uC5D0\uD14C\uB974 \uD68C\uBCF5\uB7C9
+      + 3 \uD68C \uD53C\uD574\uB97C \uC785\uD78C\uB2E4. \uD53C\uD574\uB97C \uAC00\uD560
+      \uB54C\uB9C8\uB2E4 \uC784\uC758\uC758 \uC801\uC744 \uD45C\uC801\uC73C\uB85C
+      \uD55C\uB2E4."
+    SkillID: 00000000
+    Sound: "\uC5C6\uC74C"

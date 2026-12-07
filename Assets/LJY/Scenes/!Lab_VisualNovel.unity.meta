@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/LJY/Scenes/!Lab_VisualNovel.unity.meta
 guid: 77e36d0da38c900499150e5bca6442fe
+========
+guid: 65a83d6cf739121428ae06475c9b06a9
+>>>>>>>> main:Assets/NewLobby/Lobby.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

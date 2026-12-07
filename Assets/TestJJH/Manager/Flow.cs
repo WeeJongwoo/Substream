@@ -75,9 +75,17 @@ public class Flow
 
     public float TotalDamage
     {
-        get { return m_resultCollector.GetResults<ChangeHPResult>().Sum(r => r.IsDamage?r.Amount:0); }
+        get { 
+            return m_resultCollector.GetResults<ChangeHPResult>().Sum(
+            r => r.ChangeType == EChangeType.Remove 
+            && r.ChangeSource == EChangeSource.Card ? r.Amount : 0); 
+        }
     }
 
+    public float DamageInflicted(int SkillID)
+    {
+        return m_resultCollector.GetResults<ChangeHPResult>().Sum(r => r.SourceSkillID == (SkillID - 1) && r.ChangeType == EChangeType.Remove && r.ChangeSource == EChangeSource.Card ? r.Amount : 0);
+    }
     /*
     public int ConsumeStatusEffect
     {
