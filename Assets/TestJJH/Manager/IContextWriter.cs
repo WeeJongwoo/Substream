@@ -36,42 +36,9 @@ class BattleContextWriter : IContextWriter
     public void WriteContext(Flow flow, ActionContext context)
     {
         var ctx = context as BattleContext;
-#if UNITY_EDITOR
-        Debug.Log("###########스킬 컨텍스트 작성 시작###########");
-#endif
-        ctx.SkillID = ctx.SkillData.ID;
-        float CriticalTriggerRate = ((CardAbilityFlowInput)(flow.Input)).CasterUnit.CriticalRate.Now;
-        ctx.IsCritical = (UnityEngine.Random.Range(0, 101) < (CriticalTriggerRate * 100));
 
-        ctx.SkillType = ctx.SkillData.SkillType;
-        ctx.PresentationType = ctx.SkillData.PresentationType;
-
-        ctx.Trigger = ctx.SkillData.Trigger;
-        ctx.TriggerTargetType = ctx.SkillData.TriggerTargetType;
-        ctx.TriggerConditionValue = ctx.SkillData.TriggerConditionValue;
-
-        ctx.SkillSource = ctx.SkillData.SkillSource;
-        ctx.SkillSourceTargetType = ctx.SkillData.SkillSourceTargetType;
-        ctx.EffectValue = ctx.SkillData.EffectValue;
-        ctx.UpgradeValue = ctx.SkillData.UpgradeValue;
-        ctx.IsFixed = ctx.SkillData.IsFixed;
-        ctx.HitCount = ctx.SkillData.HitCount;
-
-        ctx.ScaleType = ctx.SkillData.ScaleType;
-        ctx.ScaleTypeTargetType = ctx.SkillData.ScaleTypeTargetType;
-        ctx.ScaleFactor = ctx.SkillData.ScaleFactor;
-        ctx.ScaleLimit = ctx.SkillData.ScaleLimit;
-
-        ctx.StatusType = ctx.SkillData.StatusType;
-        ctx.StatusCount = ctx.SkillData.StatusCount;
-        ctx.RoundDuration = ctx.SkillData.RoundDuration;
-        ctx.StatusDuration = ctx.SkillData.StatusDuration;
-
-        ctx.TargetType = ctx.SkillData.TargetType;
-        ctx.TargetCount = ctx.SkillData.TargetCount;
-        ctx.TargetStatSource = ctx.SkillData.TargetStatSource;
-
-        ctx.SkillData = null;
+        float CriticalTriggerRate = ((CardAbilityFlowInput)(flow.Input)).CasterUnit.CriticalRateValue.Now;
+        ctx.IsCritical = (UnityEngine.Random.Range(0, 100) < (CriticalTriggerRate * 100));
     }
 }
 
@@ -99,11 +66,7 @@ class UnitDyingContextWriter : IContextWriter
     {
         var ctx = context as UnitDyingActionContext;
 
-        var victim = ((UnitDyingFlowInput)(flow.Input)).Victim;
-
-        // Victim 기반 후처리 세팅
-        ctx.Victim.isCharacter = victim.IsCharacter;
-        ctx.Victim.position = victim.Position;
+        ctx.Victim = ((UnitDyingFlowInput)(flow.Input)).Victim;
     }
 }
 

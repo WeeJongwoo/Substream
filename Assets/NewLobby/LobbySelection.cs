@@ -1,0 +1,125 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class LobbySelection : MonoBehaviour
+{
+    private GameObject m_selectedContent;
+    [Header("Menus")]
+    [SerializeField]
+    private GameObject m_content1;
+    [SerializeField]
+    private GameObject m_content2;
+    [SerializeField]
+    private GameObject m_content3;
+
+    [Header("Menu Button")]
+    [SerializeField]
+    private Button m_storyMod;
+    [SerializeField]
+    private Button m_rogLikeMod;
+    [SerializeField]
+    private Button m_Encyclopedia;
+    [SerializeField]
+    private Button m_disconnect;
+
+    [Header("Story Mod")]
+    [SerializeField]
+    private Button m_storyNew;
+    [SerializeField]
+    private Button m_storyContinue;
+    [SerializeField]
+    private Button m_storyReturn;
+
+    [Header("RogLike")]
+    [SerializeField]
+    private Button m_rogLikeNew;
+    [SerializeField]
+    private Button m_rogLikeContinue;
+    [SerializeField]
+    private Button m_rogLikeReturn;
+
+    private Vector3 m_contentOrigin = new Vector3(0,360,0);
+    private Vector3 m_contentInvisable = new Vector3(640,360,0);
+
+    [SerializeField] private float m_moveDuration = 0.25f;
+
+    public void Awake()
+    {
+        m_content1.SetActive(true);
+        m_content2.SetActive(true);
+        m_content3.SetActive(true);
+
+        m_content1.transform.localPosition = m_contentOrigin;
+        m_content2.transform.localPosition = m_contentInvisable;
+        m_content3.transform.localPosition = m_contentInvisable;
+
+        m_selectedContent = m_content1;
+
+        m_storyMod.onClick.AddListener(() => 
+        {
+            StartChange(m_content2);
+        });
+        m_rogLikeMod.onClick.AddListener(() =>
+        {
+            StartChange(m_content3);
+        });
+
+        m_storyReturn.onClick.AddListener(() =>
+        {
+            StartChange(m_content1);
+        });
+        m_rogLikeReturn.onClick.AddListener(() =>
+        {
+            StartChange(m_content1);
+        });
+
+        m_disconnect.onClick.AddListener(Exit);
+    }
+
+    private void StartChange(GameObject content)
+    {
+        StartCoroutine(MoveContent(m_selectedContent, content));
+        m_selectedContent = content;
+    }
+
+    private IEnumerator MoveContent(GameObject previous, GameObject next)
+    {
+        yield return MoveTo(previous, m_contentInvisable);
+        yield return new WaitForSecondsRealtime(0.17f);
+        yield return MoveTo(next, m_contentOrigin);
+    }
+
+    private IEnumerator MoveTo(GameObject target, Vector2 destination)
+    {
+        RectTransform rect = target.GetComponent<RectTransform>();
+
+        Vector2 startPos = rect.localPosition;
+        float elapsed = 0f;
+
+        while (elapsed < m_moveDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float t = Mathf.Clamp01(elapsed / m_moveDuration);
+            t *= t;
+
+            rect.localPosition =
+                Vector2.Lerp(startPos, destination, t);
+
+            yield return null;
+        }
+
+        rect.localPosition = destination;
+    }
+
+    private void Exit()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        EditorApplication.ExitPlaymode();
+#endif
+    }
+}

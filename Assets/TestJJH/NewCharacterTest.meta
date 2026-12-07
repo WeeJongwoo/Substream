@@ -1,6 +1,10 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/TestJJH/NewCharacterTest.meta
 guid: 9efb3565ae445de44ac065e0cabca37a
 folderAsset: yes
+========
+guid: 155a4c0acf03c8d4da4c23c2410b71de
+>>>>>>>> main:Assets/CSVConverter/CSVEditor.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

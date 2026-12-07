@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/SkillTable.csv.meta
 guid: 174b070c8f70a754da8e818fae24d65f
+========
+guid: 4af4c1b91caea4b47a06b316c05dc8cb
+>>>>>>>> main:Assets/Resources/UseCardTable.csv.meta
 TextScriptImporter:
   externalObjects: {}
   userData: 

@@ -358,7 +358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2516fa4191b1925419efce8a49929066, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_cardSlotPrefab: {fileID: 1649445113913263759, guid: 3267402396867f04096f8d8a831dd6cb, type: 3}
+  m_cardSlot: {fileID: 7563700052318479938, guid: 3267402396867f04096f8d8a831dd6cb, type: 3}
   m_slotMaxCount: 8
   m_slotPoolTransform: {fileID: 6476932623692497449}
   m_gridTranform: {fileID: 4032379908887506797}

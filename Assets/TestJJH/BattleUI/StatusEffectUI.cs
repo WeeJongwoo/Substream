@@ -8,28 +8,27 @@ public class StatusEffectUI : UIObject
     [SerializeField]
     private Image m_statusEffectImage;
     [SerializeField]
-    private Text m_statusEffectDuration;
+    private Text m_statusEffectTurnDuration;
+    [SerializeField]
+    private Text m_statusEffectRoundDuration;
     [SerializeField]
     private Text m_statusEffectStackCount;
 
 
-    public void InitIalize(Sprite image, int duration, int stack)
+    public void InitIalize(Sprite image, int stack)
     {
         m_statusEffectImage.sprite = image;
-        
-        m_statusEffectDuration.text = duration.ToString();
-        if (duration <= 0) m_statusEffectDuration.text = " ";
 
-        m_statusEffectStackCount.text = stack.ToString();
-        if (stack <= 0) m_statusEffectStackCount.text = " ";
+        ReInit(stack);
     }
 
-    public void ReInit(int duration, int stack)
+    public void ReInit(int stack)
     {
-        m_statusEffectDuration.text = duration.ToString();
-        if (duration <= 0) m_statusEffectDuration.text = " ";
+        // 지속시간 출력 제거
+        m_statusEffectTurnDuration.text = string.Empty;
+        m_statusEffectRoundDuration.text = string.Empty;
 
-        m_statusEffectStackCount.text = stack.ToString();
-        if (stack <= 0) m_statusEffectStackCount.text = " ";
+        // Stack 수량만 출력
+        m_statusEffectStackCount.text = stack > 0 ? stack.ToString() : string.Empty;
     }
 }

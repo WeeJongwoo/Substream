@@ -5,6 +5,23 @@ using UnityEngine.Rendering.VirtualTexturing;
 
 public abstract class BaseUI : BaseManager
 {
+    public virtual void OnBattleStart()
+    {
+    }
+
+    public virtual void OnTurnEnd()
+    {
+    }
+
+    public virtual void OnRoundEnd()
+    {
+
+    }
+
+    public virtual IEnumerator UnitDying(Unit unit)
+    {
+        yield return null;
+    }
 }
 
 public abstract class BaseUI<TSystem> 

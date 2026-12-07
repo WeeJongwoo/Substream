@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/LocalizationTable.csv.meta
 guid: 5c88eb321f866484b81e56759721b8a3
+========
+guid: c9e18aa07e97e1640a6c231dc52bfdd5
+>>>>>>>> main:Assets/CharacterSpine/IV/SD 분철 (완).atlas.txt.meta
 TextScriptImporter:
   externalObjects: {}
   userData: 
