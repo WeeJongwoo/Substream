@@ -5,8 +5,10 @@ using UnityEngine;
 public abstract class UIEventStrategy
 {
     protected UIFacade Facade;
-    public abstract void Execute(ContextResult contextResult);
+    public abstract IEnumerator Execute(ContextResult contextResult);
 }
+
+
 
 class UIDefaultEvent : UIEventStrategy
 {
@@ -15,76 +17,119 @@ class UIDefaultEvent : UIEventStrategy
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
         Debug.Log("UI디폴트 이벤트 실행");
+        yield return null;
     }
 }
 
-class UIAttackEvent : UIEventStrategy
+class UIUseCardEvent : UIEventStrategy
+{
+    public UIUseCardEvent(UIFacade facade)
+    {
+        Facade = facade;
+    }
+
+    public override IEnumerator Execute(ContextResult contextResult)
+    {
+        var result = contextResult as CardUseResult;
+
+        yield return Facade.FlowScheduleUIManager.StartCardUse(result.Card);
+    }
+}
+
+class UIUnitAnimEvent : UIEventStrategy
 { 
-    public UIAttackEvent(UIFacade facade)
+    public UIUnitAnimEvent(UIFacade facade)
     {
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
-        var result =  contextResult as AttackResult;
+        var result =  contextResult as UnitAnimationResult;
 
-        if (result.Attacker.isCharacter) {
-            Facade.CharacterUIManager.AttackEvent(result.Attacker.position,
-                result.Target.isCharacter, result.Target.position);
-        }
-        else
+        switch (result.PresentationType)
         {
-            Facade.MonsterUIManager.AttackEvent(result.Attacker.position,
-                result.Target.isCharacter, result.Target.position);
+            case EPresentationType.E_DEFAULT:
+                break;
+            case EPresentationType.E_UNITANIM1:
+                if (result.Unit.IsCharacter)
+                {
+                    yield return Facade.CharacterUIManager.UnitAnim(result.Unit, result.Unit.UnitAnim1, result.Target);
+                }
+                else
+                {
+                    yield return Facade.MonsterUIManager.UnitAnim(result.Unit, result.Unit.UnitAnim1, result.Target);
+                }
+                break;
+            case EPresentationType.E_UNITANIM2:
+                if (result.Unit.IsCharacter)
+                {
+                    yield return Facade.CharacterUIManager.UnitAnim(result.Unit, result.Unit.UnitAnim2, result.Target);
+                }
+                else
+                {
+                    yield return Facade.MonsterUIManager.UnitAnim(result.Unit, result.Unit.UnitAnim2, result.Target);
+                }
+                break;
+            case EPresentationType.E_SPECIAL:
+                if (result.Unit.IsCharacter)
+                {
+                    yield return Facade.CharacterUIManager.UnitAnim(result.Unit, EUnitAnimType.E_SPECIAL, result.Target);
+                }
+                else
+                {
+                    yield return Facade.MonsterUIManager.UnitAnim(result.Unit, EUnitAnimType.E_SPECIAL, result.Target);
+                }
+                break;
         }
     }
 }
 
-class UICastEvent : UIEventStrategy
+class UIChangeAboutHPSlider : UIEventStrategy
 {
-    public UICastEvent(UIFacade facade)
+    public UIChangeAboutHPSlider(UIFacade facade)
     {
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
-        var result = contextResult as CastResult;
+        var result = contextResult as ChangeAboutHPSlider;
 
-        if (result.Caster.isCharacter)
+        if (result.Target.IsCharacter)
         {
-            Facade.CharacterUIManager.CastEvent(result.Caster.position);
+            yield return Facade.CharacterUIManager.HPSliderChangeEvent(result.Target, result.HealthBarState);
         }
         else
         {
-            Facade.MonsterUIManager.CastEvent(result.Caster.position);
+            yield return Facade.MonsterUIManager.HPSliderChangeEvent(result.Target, result.HealthBarState);
         }
     }
 }
 
-class UISkillEvent : UIEventStrategy
+class UIChangeMaxHPEvent : UIEventStrategy
 {
-    public UISkillEvent(UIFacade facade)
+    public UIChangeMaxHPEvent(UIFacade facade)
     {
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
-        var result = contextResult as CastResult;
+        var result = contextResult as ChangeMaxHPResult;
 
-        if (result.Caster.isCharacter)
+        if (result.Target.IsCharacter)
         {
-            Facade.CharacterUIManager.CastEvent(result.Caster.position);
+            //yield return Facade.CharacterUIManager.StartMaxHPChangeEvent(result.Target, result.ChangeType, result.ChangeSource, (int)result.Amount);
         }
         else
         {
-            Facade.MonsterUIManager.CastEvent(result.Caster.position);
+            //yield return Facade.MonsterUIManager.StartMaxHPChangeEvent(result.Target, result.ChangeType, result.ChangeSource, result.PreviousAmount, result.CurrentAmount, (int)result.Amount);
         }
+        yield break;
     }
 }
 
@@ -94,76 +139,114 @@ class UIChangeHPEvent : UIEventStrategy
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+
+    public override IEnumerator Execute(ContextResult contextResult)
     {
         var result = contextResult as ChangeHPResult;
 
-        if (result.Target.isCharacter)
+        if (result.Target.IsCharacter)
         {
-            Facade.CharacterUIManager.ChangeHPEvent(result.Target.position, result.IsDamage, result.AttackStatusType, (int)result.Amount);
+             yield return Facade.CharacterUIManager.StartHPChangeEvent(result.Target, result.ChangeType, result.ChangeSource, (int)result.Amount);
         }
         else
         {
-            Facade.MonsterUIManager.ChangeHPEvent(result.Target.position, result.IsDamage, result.AttackStatusType, (int)result.Amount);
+            yield return Facade.MonsterUIManager.StartHPChangeEvent(result.Target, result.ChangeType, result.ChangeSource, (int)result.Amount);
         }
+        yield break;    
     }
 }
 
-class UIAddShieldEvent : UIEventStrategy
+class UIChangeShieldEvent : UIEventStrategy
 {
-
-    public UIAddShieldEvent(UIFacade facade)
+    public UIChangeShieldEvent(UIFacade facade)
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+
+    public override IEnumerator Execute(ContextResult contextResult)
     {
-        var result = contextResult as AddShieldResult;
-        if (result.Target.isCharacter)
+        var result = contextResult as ChangeShieldResult;
+        if (result.Target.IsCharacter)
         {
-            Facade.CharacterUIManager.ShieldEvent(result.Target.position, (int)result.Amount);
+            Facade.CharacterUIManager.StartShieldChangeEvent(result.Target, result.ChangeType, result.ChangeSource, (int)result.Amount);
         }
         else
         {
-            Facade.MonsterUIManager.ShieldEvent(result.Target.position, (int)result.Amount);
+            Facade.MonsterUIManager.StartShieldChangeEvent(result.Target, result.ChangeType, result.ChangeSource, (int)result.Amount);
         }
+        yield break;
     }
 }
 
 class UIChangeStackEvent : UIEventStrategy
 {
-
     public UIChangeStackEvent(UIFacade facade)
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+
+    public override IEnumerator Execute(ContextResult contextResult)
     {
         var result = contextResult as ChangeStackResult;
-        
-        if (result.Target.isCharacter)
+        if (result.IsNew)
         {
-            Facade.CharacterUIManager.ChangeStack(result.Target.position, result.StatusType, result.TurnDuration, result.Stack, result.IsNew);
+            if (result.Target.IsCharacter)
+            {
+                yield return Facade.CharacterUIManager.NewStack(result.Target, result.StatusType, result.Stack);
+            }
+            else
+            {
+                yield return Facade.MonsterUIManager.NewStack(result.Target, result.StatusType, result.Stack);
+            }
         }
         else
         {
-            Facade.MonsterUIManager.ChangeStack(result.Target.position, result.StatusType, result.TurnDuration, result.Stack, result.IsNew);
+            if (result.Target.IsCharacter)
+            {
+                yield return Facade.CharacterUIManager.ChangeStack(result.Target, result.StatusType, result.Stack);
+            }
+            else
+            {
+                yield return Facade.MonsterUIManager.ChangeStack(result.Target, result.StatusType, result.Stack);
+            }
         }
+        yield break;
     }
 }
 
+class UIChangeAetherTextEvent : UIEventStrategy
+{
+    public UIChangeAetherTextEvent(UIFacade facade)
+    {
+        Facade = facade;
+    }
+
+    public override IEnumerator Execute(ContextResult contextResult)
+    {
+        var result = contextResult as ChangeAboutAetherText;
+
+        yield return Facade.TurnUIManager.ChangeAetherInfo(
+            result.ChangePossessed,
+            result.ChangeMax,
+            result.PossessedPrevious, result.PossessedCurrent,
+            result.MaxPrevious, result.MaxCurrent
+            );
+    }
+}
+
+
 class UIChangeAetherEvent : UIEventStrategy
 {
-
     public UIChangeAetherEvent(UIFacade facade)
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+
+    public override IEnumerator Execute(ContextResult contextResult)
     {
         var result = contextResult as ChangeAetherResult;
 
-        Facade.TurnUIManager.SetRoundAetherInfo();
+        yield return null; //  Facade.TurnUIManager.ChangeAetherInfo(result); 
     }
 }
 
@@ -184,28 +267,34 @@ class UIDrawCardEvent : UIEventStrategy
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
         var result = contextResult as CardDrawResult;
-
-        //Facade.CardUIManager.DrawNewHandCard();
+        
+        yield return Facade.CardUIManager.DrawNewHandCard(result.Drawer, result.Cards);
     }
 }
 
-class UIUseCardEvent : UIEventStrategy
+class UIReservedCardCancel : UIEventStrategy
 {
-    public UIUseCardEvent(UIFacade facade)
+    public UIReservedCardCancel(UIFacade facade)
     {
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(
+        ContextResult contextResult)
     {
-        var result = contextResult as CardUseResult;
+        var result = contextResult as ReservedCardCancelResult;
 
-        ///Facade.CardUIManager.DrawCard();
-        ///
+        yield return Facade.FlowScheduleUIManager.CancelReservation(result.CancelledCards);
 
+        if (result.RefundedAether > 0)
+        {
+            Facade.TurnUIManager.RefreshAvailableAether();
+        }
+
+        Facade.CardUIManager.DeckAndGraveyardGridUpdate();
     }
 }
 
@@ -216,34 +305,39 @@ class UIUnitDeathEvent : UIEventStrategy
         Facade = facade;
     }
 
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(
+        ContextResult contextResult)
     {
         var result = contextResult as UnitDyingResult;
 
-        Facade.MasterManager.ApplyUIUnitDying(result.Victim);
+        yield return Facade.MasterManager.ApplyUIUnitDying(
+            result.Victim
+        );
     }
 }
 
-class UIEndTurnEvent : UIEventStrategy
+class UITurnEndEvent : UIEventStrategy
 {
-    public UIEndTurnEvent(UIFacade facade)
+    public UITurnEndEvent(UIFacade facade)
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
+        yield return null;
         Facade.MasterManager.ApplyUISetTurn();
     }
 }
 
-class UIEndRoundEvent : UIEventStrategy
+class UIRoundEndEvent : UIEventStrategy
 {
-    public UIEndRoundEvent(UIFacade facade)
+    public UIRoundEndEvent(UIFacade facade)
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
+        yield return null;
         Facade.MasterManager.ApplyUISetRound();
     }
 }
@@ -254,9 +348,10 @@ class UIPausaeEvent : UIEventStrategy
     {
         Facade = facade;
     }
-    public override void Execute(ContextResult contextResult)
+    public override IEnumerator Execute(ContextResult contextResult)
     {
         var result = contextResult as PauseResult;
+        yield return null;
     }
 }
 

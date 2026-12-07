@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/ItemSlotTable.csv.meta
+guid: 3b92e13e1df3f274b8a2b3561e29fbe5
+========
 guid: 4af4c1b91caea4b47a06b316c05dc8cb
+>>>>>>>> Merge:Assets/Resources/UseCardTable.csv.meta
 TextScriptImporter:
   externalObjects: {}
   userData: 

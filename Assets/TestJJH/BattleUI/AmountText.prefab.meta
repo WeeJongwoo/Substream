@@ -1,6 +1,11 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/LJY/Scenes/!Lab_OOPArts.unity.meta
+guid: cdb553a91db7ead48a2abdd1bc62a0af
+DefaultImporter:
+========
 guid: 3afdfd85bf5185e4da4f75533b398dd5
 PrefabImporter:
+>>>>>>>> Merge:Assets/TestJJH/BattleUI/AmountText.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

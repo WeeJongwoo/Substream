@@ -3,53 +3,111 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HandPanelSlot : CardPanelSlot
+public sealed class HandPanelSlot : CardPanelSlot
 {
-    public override void ReleaseObject(CardSlot cardSlot)
+    private const float DEFAULT_CELL_WIDTH = 256f;
+    private const float MIN_CELL_WIDTH = 75f;
+    private const int DEFAULT_CARD_COUNT = 5;
+
+    protected override bool AllowInput => true;
+    protected override float BaseVisualScale => 1f;
+
+    private CardSlot m_selectedSlot;
+    public CardSlot SelectedSlot => m_selectedSlot;
+
+    public bool SelectCard(CardSlot slot)
     {
-        cardSlot.m_inPool = true;
-        if (m_slotDic.ContainsKey(cardSlot.s_num))
+        if (slot == null || !slot.IsBound ||
+            !TryGetSlot(slot.Card, out CardSlot active) || active != slot)
+            return false;
+
+        if (m_selectedSlot == slot) 
+            return false;
+
+        if (m_selectedSlot != null)
         {
-            m_slotDic.Remove(cardSlot.s_num);
+            // 다른 카드로 선택을 옮길 때 이전 카드는 원래 크기로 돌아간다.
+            m_selectedSlot.ClearHover();
+            m_selectedSlot.SetSelected(false);
+            m_selectedSlot.SetSortingPriority(false, 0);
         }
-        m_slotObjectPool.ReleaseObject(cardSlot);
+
+        m_selectedSlot = slot;
+        m_selectedSlot.SetSelected(true);
+        m_selectedSlot.SetSortingPriority(true, 0);
+        return true;
     }
 
-    public override void AddSlot(CardSlot cardSlot)
+    public void ClearSelection()
     {
-        cardSlot.transform.parent = m_gridTranform;
-        cardSlot.gameObject.SetActive(true);
-
-        if (m_slotDic.ContainsKey(cardSlot.s_num))
-        {
-            Debug.Log("같은 키가 있는 카드를 추가함");
-            m_slotDic[cardSlot.s_num] = cardSlot;
-            
+        if (m_selectedSlot == null)
             return;
-        }
-        m_slotDic.Add(cardSlot.s_num, cardSlot);
+
+        m_selectedSlot.ClearHover();
+        m_selectedSlot.SetSelected(false);
+        m_selectedSlot.SetSortingPriority(false, 0);
+        m_selectedSlot = null;
     }
 
-    public override void SetCardEvent(CardSlot cardSlot)
+    public override bool RemoveCard(Card card)
     {
-        cardSlot.s_isReady = false;
-        cardSlot.Button.transform.localPosition = (new Vector3(0, 0, 0));
-        cardSlot.Button.transform.localScale = new Vector3(1.0f, 1.0f, 1.0f);
-    }
-
-    public override void OnMouseCardEvent(CardSlot cardSlot)
-    {
-        cardSlot.Button.transform.localPosition = (new Vector3(0, 100, 0));
-        cardSlot.Button.transform.localScale = new Vector3(1.30f, 1.30f, 1.30f);
-    }
-
-    public override void SetCardEvent()
-    {
-        foreach (var slot in m_slotDic)
+        if (card != null &&
+            m_selectedSlot != null &&
+            m_selectedSlot.Card == card)
         {
-            slot.Value.s_isReady = false;
-            slot.Value.Button.transform.localPosition = (new Vector3(0, 0, 0));
-            slot.Value.Button.transform.localScale = new Vector3(1.0f, 1.0f, 1.0f);
+            ClearSelection();
         }
+
+        bool removed = base.RemoveCard(card);
+
+        if (removed)
+        {
+            RefreshGridLayout();
+        }
+
+        return removed;
+    }
+
+    public override void ClearCards()
+    {
+        ClearSelection();
+        base.ClearCards();
+    }
+
+    public override void ReplaceCards(IReadOnlyList<Card> cards)
+    {
+        ClearSelection();
+        base.ReplaceCards(cards);
+    }
+
+    private void RefreshGridLayout()
+    {
+        float cellWidth = DEFAULT_CELL_WIDTH;
+
+        if (Count > DEFAULT_CARD_COUNT)
+        {
+            float availableWidth =
+                DEFAULT_CELL_WIDTH * DEFAULT_CARD_COUNT
+                - DEFAULT_CELL_WIDTH;
+
+            cellWidth = Mathf.Max(
+                MIN_CELL_WIDTH,
+                availableWidth / (Count - 1)
+            );
+        }
+
+        Vector2 cellSize = m_gridLayoutGroup.cellSize;
+        cellSize.x = cellWidth;
+
+        m_gridLayoutGroup.cellSize = cellSize;
+    }
+
+    public override CardSlot AddCard(Card card)
+    {
+        CardSlot slot = base.AddCard(card);
+
+        RefreshGridLayout();
+        slot.SetSortingPriority(false, 0);
+        return slot;
     }
 }
