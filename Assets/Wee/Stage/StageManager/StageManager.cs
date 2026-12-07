@@ -29,8 +29,8 @@ public class StageManager : MonoBehaviour
 
     void Start()
     {
-        GameManager.Instance.stageData.maxLevel = maxLevel;
-        GameManager.Instance.InitializeStageManager(this);
+        MasterStageManager.Instance.stageData.maxLevel = maxLevel;
+        MasterStageManager.Instance.InitializeStageManager(this);
     }
 
     [Header("Stage Type Settings")]
@@ -390,7 +390,7 @@ public class StageManager : MonoBehaviour
         StageEvents.RaiseStageEnter(data);
 
         // GameManager를 통해 클리어 처리 (임시 - 추후 실제 스테이지 씬 로드로 교체)
-        GameManager.Instance.OnStageClear(data.stageID);
+        MasterStageManager.Instance.OnStageClear(data.stageID);
         RefreshAllUI();
         HideStageInfo();
     }

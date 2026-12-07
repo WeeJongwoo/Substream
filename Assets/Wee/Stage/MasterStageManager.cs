@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
+public class MasterStageManager : MonoBehaviour
 {
-    public static GameManager Instance { get; private set; }
+    public static MasterStageManager Instance { get; private set; }
 
     public StageData stageData = new StageData();
 
