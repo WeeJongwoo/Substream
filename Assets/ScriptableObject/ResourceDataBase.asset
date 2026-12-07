@@ -20,20 +20,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 43183492d4db1474bbcc1579613e37d6, type: 3}
   - {fileID: 21300000, guid: 2c5006d0788bb914fb497f7284290459, type: 3}
   Card_Image_List:
-  - {fileID: 21300000, guid: 6ce70e68c596ffa459be62736873084c, type: 3}
-  - {fileID: 21300000, guid: 2b5f6effe2f5c274cae2e4626c6b8f80, type: 3}
+  - {fileID: 21300000, guid: c894f189c1b14a44aa2df6bc41290cc1, type: 3}
+  - {fileID: 21300000, guid: 796e5339272f3c14c93a7eabb356e6c6, type: 3}
   Card_Frame_List:
   - {fileID: 21300000, guid: 8b901f554ad52ab43b284007bfc2ce5f, type: 3}
-  - {fileID: 21300000, guid: 5f6b4cb3493112044af311498947abfd, type: 3}
-  - {fileID: 21300000, guid: 6830158102f148a42a1de9b4617b45f4, type: 3}
+  - {fileID: 21300000, guid: 35fe4ec7de78a7844a8fa055a2aa3503, type: 3}
+  - {fileID: 21300000, guid: 229f9d0178909f44eac06eaccf1a5426, type: 3}
   - {fileID: 21300000, guid: a6c127d7f586ccd4cbd97542b28c08cd, type: 3}
   Unit_Portrait_List:
-  - {fileID: 21300000, guid: 767cbfb18dc1e6a40b61afb79ef716eb, type: 3}
-  - {fileID: 21300000, guid: c583a0b5da21c774c90b0c6fba86b210, type: 3}
-  - {fileID: 21300000, guid: 8dc5eb190ffc9f44cb9de787677e8ce3, type: 3}
-  - {fileID: 21300000, guid: 05fc80eb735e44d4c89d92ced3dd82da, type: 3}
-  - {fileID: 21300000, guid: 935e9993fc924e642be3d984c86c2bb5, type: 3}
-  - {fileID: 21300000, guid: b7b66810466708243b6e0ea73e9f76cc, type: 3}
+  - {fileID: 21300000, guid: 9f8ba1e00f91d924f8ee6cb1c914e07f, type: 3}
+  - {fileID: 21300000, guid: ea83a9c0acb06914e8c07c4732762f2b, type: 3}
+  - {fileID: 21300000, guid: d6a17fb916b96684db6d17bdf3203b74, type: 3}
+  - {fileID: 21300000, guid: e9f160d52039fa248b12b119343e9ecc, type: 3}
+  - {fileID: 21300000, guid: d4052ca7a1a3cd64fafe281b70379211, type: 3}
+  - {fileID: 21300000, guid: 4a58aa482a532894c91a7de055bce7dd, type: 3}
   Status_Effect_Image_List:
   - {fileID: 21300000, guid: b28ee0c939730fc4fbe61752c82f3195, type: 3}
   - {fileID: 21300000, guid: c5cb57e68cd9cfc4785f6b86109b0512, type: 3}
