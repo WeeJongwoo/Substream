@@ -3743,8 +3743,8 @@ GameObject:
   - component: {fileID: 819061640}
   - component: {fileID: 819061639}
   - component: {fileID: 819061641}
-  - component: {fileID: 819061638}
   - component: {fileID: 819061642}
+  - component: {fileID: 819061638}
   m_Layer: 5
   m_Name: CharacterUIManager
   m_TagString: Manager
@@ -6281,62 +6281,6 @@ RectTransform:
   m_AnchoredPosition: {x: 55.5, y: 0.001449585}
   m_SizeDelta: {x: -111, y: 0.003}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1380679652
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1380679654}
-  - component: {fileID: 1380679653}
-  m_Layer: 0
-  m_Name: DontDestroyOnLoadManager
-  m_TagString: DDO
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1380679653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380679652}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a750d10e607e244695de1eeec27ba91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_CSVManager: {fileID: 1001470332}
-  m_ResourceManager: {fileID: 1644074861}
-  m_cardTable:
-    CardTableList: []
-  m_localUser:
-    LocalUserList: []
-  m_skillTable:
-    SkillTableList: []
-  m_useCardTable:
-    UseCardTableList: []
-  m_unitTable:
-    UnitTableList: []
---- !u!4 &1380679654
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380679652}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1391298753
 GameObject:
   m_ObjectHideFlags: 0
@@ -7709,52 +7653,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1644074860
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1644074862}
-  - component: {fileID: 1644074861}
-  m_Layer: 0
-  m_Name: ResourceManager
-  m_TagString: DDO
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1644074861
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1644074860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7b2045adab22a649b32f07111c3f894, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_selectUserID: 0
-  m_selectStageID: 0
---- !u!4 &1644074862
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1644074860}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1659305646
 GameObject:
   m_ObjectHideFlags: 0
@@ -8265,6 +8163,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1884505568}
   - component: {fileID: 1884505569}
+  - component: {fileID: 1884505570}
   m_Layer: 0
   m_Name: MasterManager
   m_TagString: Manager
@@ -8299,6 +8198,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 395dc0a0f134d834c9a41156954a11cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_dataBaseManager: {fileID: 11400000, guid: 944f95d7f8a481a4d8da657ea24bc685, type: 2}
+  m_resourceManager: {fileID: 1884505570}
   m_characterManager: {fileID: 743358465}
   m_turnManager: {fileID: 1391298754}
   m_cardManager: {fileID: 1508023398}
@@ -8310,7 +8211,19 @@ MonoBehaviour:
   m_cardUIManager: {fileID: 220018831}
   m_monsterUIManager: {fileID: 173460707}
   m_flowScheduleUIManager: {fileID: 601416589}
-  DataBaseManager: {fileID: 1380679653}
+--- !u!114 &1884505570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884505567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b2045adab22a649b32f07111c3f894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ResourceDataBase: {fileID: 11400000, guid: 431adcca4cf8c6b4ea0f012d4d77174e, type: 2}
 --- !u!1 &1887314009
 GameObject:
   m_ObjectHideFlags: 0
@@ -10640,8 +10553,6 @@ SceneRoots:
   - {fileID: 1916674854}
   - {fileID: 754029260}
   - {fileID: 1001470333}
-  - {fileID: 1380679654}
-  - {fileID: 1644074862}
   - {fileID: 1884505568}
   - {fileID: 799787657}
   - {fileID: 1464951416}

@@ -415,7 +415,6 @@ public abstract class Unit
 
         m_anim1Type = anim1Type;
         m_anim2Type = anim2Type;
-        
 
         m_stats.Add(EStatSource.E_MAXHP, new Stat(hp));
         m_stats.Add(EStatSource.E_HP, new Stat(hp));

@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecc3d7738b8ce0340a736c01d363dbde, type: 3}
+  m_Name: UnitTableDataBase
+  m_EditorClassIdentifier: 
+  UnitTableList:
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 1
+    Name: "\uC544\uC774\uBE44"
+    HP: 2100
+    ATK: 540
+    DEF: 400
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.4
+    AetherRecoverPoint: 5
+    Penetration: 0
+    AggroRate: 5
+    AnimationPrefab: Character1
+    Anim1Type: 1
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 2
+    Name: "\uB8E8\uC774"
+    HP: 1500
+    ATK: 480
+    DEF: 250
+    Speed: 11
+    CriticalRate: 0.3
+    CriticalDamage: 0.5
+    AetherRecoverPoint: 6
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Character2
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 3
+    Name: "\uC9C0\uC544"
+    HP: 2700
+    ATK: 440
+    DEF: 500
+    Speed: 9
+    CriticalRate: 0.2
+    CriticalDamage: 0.4
+    AetherRecoverPoint: 4
+    Penetration: 0
+    AggroRate: 10
+    AnimationPrefab: Character3
+    Anim1Type: 1
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 4
+    Name: "\uD558\uC774\uB514"
+    HP: 1800
+    ATK: 440
+    DEF: 360
+    Speed: 12
+    CriticalRate: 0.3
+    CriticalDamage: 0.4
+    AetherRecoverPoint: 5
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Character4
+    Anim1Type: 1
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 5
+    Name: "\uC774\uBE0C"
+    HP: 1800
+    ATK: 700
+    DEF: 400
+    Speed: 8
+    CriticalRate: 0
+    CriticalDamage: 0.25
+    AetherRecoverPoint: 8
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Character5
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 6
+    Name: "\uCE74\uC77C"
+    HP: 2000
+    ATK: 580
+    DEF: 300
+    Speed: 16
+    CriticalRate: -1
+    CriticalDamage: -1
+    AetherRecoverPoint: 0
+    Penetration: 0.4
+    AggroRate: 0
+    AnimationPrefab: Character6
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    ID: 1001
+    Name: Monster1
+    HP: 3000
+    ATK: 200
+    DEF: 200
+    Speed: 12
+    CriticalRate: 0.3
+    CriticalDamage: 0.4
+    AetherRecoverPoint: 5
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1
+    Anim1Type: 2
+    Anim2Type: 1

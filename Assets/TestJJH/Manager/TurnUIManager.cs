@@ -179,13 +179,13 @@ public class TurnUIManager : BaseUI<TurnManager>
             m_portraits[i].gameObject.SetActive(false);
         }
                 
-        m_currentTurnUnitPortrait.Portrait.sprite = ResourcesManager.Unit_Portrait(m_model.CurrentTurnUnit.IngameUnitID());
+        m_currentTurnUnitPortrait.Portrait.sprite = Resources.Unit_Portrait(m_model.CurrentTurnUnit.IngameUnitID());
         m_currentTurnUnitPortrait.NameText.text = ((UnitTableData)m_model.CurrentTurnUnit).Name;
 
         int j = 0;
         foreach (var unit in m_model.Units)
         {
-            m_portraits[j].Portrait.sprite = ResourcesManager.Unit_Portrait(unit.IngameUnitID());
+            m_portraits[j].Portrait.sprite = Resources.Unit_Portrait(unit.IngameUnitID());
             m_portraits[j].NameText.text = ((UnitTableData)unit).Name;
             if (unit.IsCharacter) m_portraits[j].Arrow.color = Color.blue;
             else m_portraits[j].Arrow.color = Color.red;

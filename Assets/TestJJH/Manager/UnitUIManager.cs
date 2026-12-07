@@ -718,7 +718,7 @@ public abstract class UnitUIManager<TSystem> : BaseUI<TSystem>
             case EStatusEffectType.E_OVERLOAD:
             case EStatusEffectType.E_PROVOKE:
                 UnitSlot(unit).NewStatusEffect(
-                    ResourcesManager.Status_Effect_Image((int)statusType), statusType, stack);
+                    Resources.Status_Effect_Image((int)statusType), statusType, stack);
                 break;
         }
         yield return new WaitForSecondsRealtime(0.1f / battleSpeed);
@@ -733,7 +733,7 @@ public abstract class UnitUIManager<TSystem> : BaseUI<TSystem>
             case EStatusEffectType.E_OVERLOAD:
             case EStatusEffectType.E_PROVOKE:
                 UnitSlot(unit).ChangeStatusEffect(
-                    ResourcesManager.Status_Effect_Image((int)statusType), statusType, stack);
+                    Resources.Status_Effect_Image((int)statusType), statusType, stack);
                 break;
         }
         yield return new WaitForSecondsRealtime(0.1f / battleSpeed);

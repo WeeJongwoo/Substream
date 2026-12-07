@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2d15c5ded6916543b57813e0e7aa464, type: 3}
+  m_Name: DataBaseManager
+  m_EditorClassIdentifier: 
+  m_cardTable: {fileID: 11400000, guid: 3fb8e82e3324e0e4e96364f05b5f35f2, type: 2}
+  m_skillTable: {fileID: 11400000, guid: 4c428277dc980874190cefce4e76ee2b, type: 2}
+  m_unitTable: {fileID: 11400000, guid: c67b2c13fa872004b91bb96fd3b14a40, type: 2}
+  m_useCardTable: {fileID: 11400000, guid: 10ddd3775e565c1498a18702108db85a, type: 2}
+  m_monsterGroupUnitTable: {fileID: 11400000, guid: 57a32a4dd7813564f913b01fc92a0780, type: 2}

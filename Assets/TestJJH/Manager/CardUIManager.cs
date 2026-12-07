@@ -63,7 +63,7 @@ public class CardUIManager : BaseUI<CardManager>
     {
         m_turnManager = m_masterManager.TurnManager;
         m_handPanelSlot.gameObject.SetActive(false);
-        m_handPanelSlot.Initialize(ResourcesManager);
+        m_handPanelSlot.Initialize(Resources);
         m_handPanelSlot.CardClicked += OnHandCardClicked;
         m_unitSelectHelper.DataInitialize();
 
@@ -71,7 +71,7 @@ public class CardUIManager : BaseUI<CardManager>
         {
             if (!entry.Key.IsCharacter) continue;
             var panel = Instantiate(m_deckGraveyardCardPanelSlotPrefab, m_deckSlot, false);
-            panel.Initialize(ResourcesManager);
+            panel.Initialize(Resources);
             m_deckPanels.Add(entry.Key, panel);
         }
 
@@ -79,7 +79,7 @@ public class CardUIManager : BaseUI<CardManager>
         {
             if (!entry.Key.IsCharacter) continue;
             var panel = Instantiate(m_deckGraveyardCardPanelSlotPrefab, m_graveyardSlot, false);
-            panel.Initialize(ResourcesManager);
+            panel.Initialize(Resources);
             m_graveyardPanels.Add(entry.Key, panel);
         }
         m_collectionDirty = true;

@@ -14,6 +14,11 @@ using static UnityEngine.UI.CanvasScaler;
 
 public class MasterManager : MonoBehaviour
 {
+    [SerializeField]
+    private DataBaseManager m_dataBaseManager;
+    [SerializeField]
+    private ResourceManager m_resourceManager;
+
 #if true // System
     [SerializeField]
     private CharacterManager m_characterManager;
@@ -42,11 +47,6 @@ public class MasterManager : MonoBehaviour
     private FlowScheduleUIManager m_flowScheduleUIManager;
 #endif
 
-#if true // DataBase
-    [SerializeField]
-    private DontDestroyOnLoadManager DataBaseManager;
-#endif
-
 #if true // Getter
     public CharacterManager CharacterManager { get => m_characterManager; }
     public TurnManager TurnManager { get => m_turnManager;}
@@ -69,9 +69,13 @@ public class MasterManager : MonoBehaviour
     private LinkedList<BaseUI> m_UIManagers = new LinkedList<BaseUI>();
 #endif
 
+    public DataBaseManager DataBaseManager { get => m_dataBaseManager; }
+    public ResourceManager ResourceManager { get => m_resourceManager; }
+
     public void Awake()
     {
-        DataBaseManager.Initialize();
+        m_dataBaseManager.Initialize();
+        m_resourceManager.Initialize();
 
         m_managers.AddLast(m_characterManager);
         m_managers.AddLast(m_monsterManager);

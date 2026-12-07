@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class ContextGenerator
 {
-    private DontDestroyOnLoadManager m_dbLoader;
+    private DataBaseManager m_dbLoader;
 
 
     private ContextWriterFactory m_writerFactory;
@@ -15,7 +15,7 @@ public class ContextGenerator
         m_writerFactory = new ContextWriterFactory();
     }
 
-    public void DataInitialize(DontDestroyOnLoadManager dbloader)
+    public void DataInitialize(DataBaseManager dbloader)
     {
         m_dbLoader = dbloader;
     }

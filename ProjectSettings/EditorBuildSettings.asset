@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/BootStrap/BootStrap.unity
+    guid: 401f9e53b734b594c84172f8f98c7178
+  - enabled: 1
+    path: Assets/NewLobby/Lobby.unity
+    guid: 65a83d6cf739121428ae06475c9b06a9
+  - enabled: 1
     path: Assets/LJY/Scenes/LobbyScene.unity
     guid: 35a9041df790c894cb8e91874e16609f
   - enabled: 1

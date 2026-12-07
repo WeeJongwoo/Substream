@@ -31,7 +31,9 @@ public abstract class BaseManager : AccessableDataBase
 
     public bool ConnectsDataBase()
     {
-        if (!ConnectDataBase())
+        if (!ConnectDataBase(
+            m_masterManager.DataBaseManager, 
+            m_masterManager.ResourceManager))
         {
             return false;
         }

@@ -56,7 +56,7 @@ public class FlowScheduleUIManager : BaseUI<FlowScheduleManager>
         if (m_reservedPanelSlot == null)
             return;
 
-        m_reservedPanelSlot.Initialize(ResourcesManager);
+        m_reservedPanelSlot.Initialize(Resources);
         m_reservedPanelSlot.ClearCards();
     }
 
