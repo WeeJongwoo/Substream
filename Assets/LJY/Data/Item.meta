@@ -1,6 +1,10 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/LJY/Scenes/!BlackMarket.unity.meta
+guid: 531829ad9b87ca043b2c930ccf6793be
+========
 guid: 26f919bcf2ae5cc44b7ae12a7220b5da
 folderAsset: yes
+>>>>>>>> Merge:Assets/LJY/Data/Item.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

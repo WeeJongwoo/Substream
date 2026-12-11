@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/LJY/Data/Audio.meta
+guid: 8c6750267cfff1d42bdfeab3562f9ce1
+========
 guid: a0c104e9526c8cc4fa9b1bc5de001054
+>>>>>>>> Merge:Assets/LJY/Data.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

@@ -1,6 +1,11 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/LJY/Scenes/!Lab_VisualNovel.unity.meta
+guid: 38430435af1e7ab41b38c74e784c8e13
+DefaultImporter:
+========
 guid: e8c3f37aa77a29a419adde7494cae3e8
 PrefabImporter:
+>>>>>>>> Merge:Assets/TestJJH/BattleUI/CardPanelSlot.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

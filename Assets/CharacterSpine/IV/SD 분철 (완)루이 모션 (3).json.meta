@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/SkillTable.csv.meta
+guid: 0ddbac8fc1af0cc4690b8b1e1865c088
+========
 guid: b3ad87c7d2d8bfd4f9eb5a877f3c8b8a
+>>>>>>>> Merge:Assets/CharacterSpine/IV/SD 분철 (완)루이 모션 (3).json.meta
 TextScriptImporter:
   externalObjects: {}
   userData: 

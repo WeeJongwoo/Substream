@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/LJY/Scripts/BlackMarket/BlackMarketManager.cs.meta
+guid: 243c29b788e266c4883580f402b44a29
+========
 guid: a5d50a33229b87d4c83f433dcb149ea3
+>>>>>>>> Merge:Assets/LJY/Scripts/BlackMarket/BlackMarketNodeController.cs.meta
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2

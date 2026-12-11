@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-using static UnityEngine.UI.CanvasScaler;
 
 [System.Serializable]
 public class Modifie
@@ -544,27 +542,5 @@ public class TurnManager : BaseSystem
         m_currentAetherCount += amount;
 
         return amount;
-    }
-
-    public override void Synchronization()
-    {
-
-    }
-
-    public override void UnitDying(Unit unit)
-    {
-        LinkedList<Unit> list = new LinkedList<Unit>();
-        foreach(var uf in m_unitFlow)
-        {
-            if (unit != uf) list.AddLast(uf);
-            else continue;
-        }
-        m_unitFlow.Clear();
-        m_unitFlow = list;
-
-        if(m_currentTurnUnit == unit)
-        {
-            m_masterManager.SetTurn();
-        }
     }
 }

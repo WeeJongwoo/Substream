@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/DialogueTable.csv.meta
+guid: 1eccdb4f18b75164eb2ac890606909e0
+========
 guid: 0db03498cd92fe7478c83e2bb33fd2ca
+>>>>>>>> Merge:Assets/Resources/UnitTable.csv.meta
 TextScriptImporter:
   externalObjects: {}
   userData: 
