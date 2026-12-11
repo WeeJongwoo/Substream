@@ -27,6 +27,7 @@ public sealed class PlayData : SaveData
     public float VoiceVolume = 1f;
     public int ScreenWidth;
     public int ScreenHeight;
+    public bool IsFullScreen = true;
     public bool Tutorial0IsClear = false;
 
     public override void Validate()

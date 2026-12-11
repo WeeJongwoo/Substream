@@ -169,16 +169,31 @@ public sealed class GameManager : MonoBehaviour
 
     private void ApplySettings()
     {
+        ApplyScreenSettings();
+        ApplyVolumes();
+        // Localization is not implemented: UI can read PlayData.Language.
+    }
+
+    public void ApplyScreenSettings()
+    {
+        FullScreenMode mode = PlayData.IsFullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
         if (PlayData.ScreenWidth > 0 && PlayData.ScreenHeight > 0)
         {
             int width = Mathf.Min(PlayData.ScreenWidth, Mathf.Max(1, Display.main.systemWidth));
             int height = Mathf.Min(PlayData.ScreenHeight, Mathf.Max(1, Display.main.systemHeight));
-            Screen.SetResolution(width, height, Screen.fullScreenMode);
+            Screen.SetResolution(width, height, mode);
         }
+        else
+        {
+            Screen.fullScreenMode = mode;
+        }
+    }
+
+    private void ApplyVolumes()
+    {
         SetVolume(m_bgmParameter, PlayData.BGMVolume);
         SetVolume(m_sfxParameter, PlayData.SFXVolume);
         SetVolume(m_voiceParameter, PlayData.VoiceVolume);
-        // Localization is not implemented: UI can read PlayData.Language.
     }
     private void SetVolume(string parameter, float linear)
     {
@@ -191,7 +206,7 @@ public sealed class GameManager : MonoBehaviour
     {
         RequireReady();
         SaveManager.Save(PlayData);
-        ApplySettings();
+        ApplyVolumes();
     }
 
     // Call only at a new-run start or after an entire node (including rewards) completes.
