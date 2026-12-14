@@ -15,29 +15,16 @@ MonoBehaviour:
   UseCardTableList:
   - UnitID: 1
     CardID: 1101
-  - UnitID: 1
-    CardID: 1101
-  - UnitID: 1
-    CardID: 1101
-  - UnitID: 1
-    CardID: 1101
+    Count: 4
   - UnitID: 1
     CardID: 1102
-  - UnitID: 1
-    CardID: 1102
-  - UnitID: 1
-    CardID: 1102
-  - UnitID: 1
-    CardID: 1102
+    Count: 4
   - UnitID: 1
     CardID: 1111
-  - UnitID: 1
-    CardID: 1111
-  - UnitID: 1
-    CardID: 1112
+    Count: 3
   - UnitID: 1
     CardID: 1112
+    Count: 3
   - UnitID: 1
     CardID: 1113
-  - UnitID: 1
-    CardID: 1113
+    Count: 2

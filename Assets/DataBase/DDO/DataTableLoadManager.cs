@@ -22,21 +22,26 @@ public class DataTableLoadManager : MonoBehaviour
     private UseCardTableDataBase m_useCardTable;
     [SerializeField]
     private UnitTableDataBase m_unitTable;
+    [SerializeField]
+    private MonsterGroupTableDataBase m_monsterGroupTable;
 
 
     public CardTableDataBase CardTableDataBase { get => m_cardTable; }
     public UnitTableDataBase UnitTableDataBase { get => m_unitTable; }
     public SkillTableDataBase SkillTableDataBase { get => m_skillTable; }
     public UseCardTableDataBase UseCardDataBase { get => m_useCardTable; }
+    public MonsterGroupTableDataBase MonsterGroupTableData { get => m_monsterGroupTable; }
 
     public void Initialize()
     { 
-        m_dataTables = new Dictionary<string, DataScriptableObjects>();
-
-        m_dataTables.Add("CardTable", m_cardTable);
-        m_dataTables.Add("SkillTable", m_skillTable);
-        m_dataTables.Add("UnitTable", m_unitTable);
-        m_dataTables.Add("UseCardTable", m_useCardTable);
+        m_dataTables = new Dictionary<string, DataScriptableObjects>
+        {
+            { "CardTable", m_cardTable },
+            { "SkillTable", m_skillTable },
+            { "UnitTable", m_unitTable },
+            { "UseCardTable", m_useCardTable },
+            { "MonsterGroupTable", m_monsterGroupTable }
+        };
 
         foreach (var DB in m_dataTables)
         {

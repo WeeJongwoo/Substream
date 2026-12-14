@@ -30,12 +30,23 @@ public sealed class GameManager : MonoBehaviour
     {
         get { return m_dataBaseManager; }
     }
+
+
+
     public PlayData PlayData { get; private set; }
+
     public RogueLikeRunData RogueLikeRunData { get; private set; }
+
+    public RogueLiteSaveData RogueLiteSaveData { get; private set; }
+
+    public ArchiveSaveData ArchiveSaveData { get; private set; }
     /*
     public StoryRoguelikeRunData StoryRoguelikeRunData { get; private set; }
     public StoryProgressData StoryProgressData { get; private set; }
     */
+
+
+
     public GameInitializationState State { get; private set; }
     public bool IsReady => State == GameInitializationState.Ready;
     public float Progress { get; private set; }
@@ -71,68 +82,175 @@ public sealed class GameManager : MonoBehaviour
 
     private async Task InitializeAsync()
     {
-        if (State != GameInitializationState.None) return;
+        if (State != GameInitializationState.None)
+            return;
+
         State = GameInitializationState.Initializing;
-        long loginTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+        long loginTime =
+            DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
         try
         {
-            Report(0f, "Platform initialization");
+            // ==========================================
+            // 1. 플랫폼 초기화
+            // ==========================================
             await Task.Delay(m_initDelay);
+
+            Report(0f, "Platform initialization");
+
+            if (m_destroyed) return;
+
             PlatformService = CreatePlatform();
             PlatformService.Init();
-            string root = Path.Combine(Application.persistentDataPath, "Saves",
-                m_platformMode == PlatformMode.Steam ? "Steam" : "Local", PlatformService.UserID);
-            SaveManager = new SaveManager(root, Application.version);
+
+            string root = Path.Combine(
+                Application.persistentDataPath,
+                "Saves",
+                m_platformMode == PlatformMode.Steam
+                    ? "Steam"
+                    : "Local",
+                PlatformService.UserID
+            );
+
+            SaveManager = new SaveManager(
+                root,
+                Application.version
+            );
+
             RegisterMigrations();
 
-            Report(0.15f, "Loading settings");
+            // ==========================================
+            // 2. 플레이어 설정 로드
+            // ==========================================
             await Task.Delay(m_initDelay);
-            var play = await Task.Run(() => SaveManager.Load<PlayData>());
-            if (m_destroyed) return;
-            PlayData = play ?? new PlayData();
-            ApplySettings();
+
+            Report(0.15f, "Loading settings");
+
             if (m_destroyed) return;
 
-            Report(0.35f, "Loading and migrating progress");
-            await Task.Delay(m_initDelay);
-            var normal = await Task.Run(() => SaveManager.Load<RogueLikeRunData>());
+            var play = await Task.Run(
+                () => SaveManager.Load<PlayData>()
+            );
+
             if (m_destroyed) return;
+
+            PlayData = play ?? new PlayData();
+
+            ApplySettings();
+
+            // ==========================================
+            // 3. 플레이 진행 데이터 로드
+            // ==========================================
+            await Task.Delay(m_initDelay);
+            
+            Report(0.35f, "Loading and migrating progress");
+
+            if (m_destroyed) return;
+
+            var normal = await Task.Run(
+                () => SaveManager.Load<RogueLikeRunData>()
+            );
+
+            if (m_destroyed) return;
+
             RogueLikeRunData = normal;
 
-            /*var progress = await Task.Run(() => SaveManager.Load<StoryProgressData>());
+            // ==========================================
+            // 4. 로그라이트 성장 데이터 로드
+            // ==========================================
+            await Task.Delay(m_initDelay);
+
+            Report(0.45f, "Loading progression data");
+
+            var rogueLite = await Task.Run(
+                () => SaveManager.Load<RogueLiteSaveData>()
+            );
+
             if (m_destroyed) return;
-            var story = await Task.Run(() => SaveManager.Load<StoryRoguelikeRunData>());
+
+            RogueLiteSaveData = rogueLite ?? new RogueLiteSaveData();
+
+            // ==========================================
+            // 5. 도감 데이터 로드
+            // ==========================================
+            await Task.Delay(m_initDelay);
+            
+            Report(0.55f, "Loading archive data");
+
+            var archive = await Task.Run(
+                () => SaveManager.Load<ArchiveSaveData>()
+            );
+
             if (m_destroyed) return;
-            StoryProgressData = progress ?? new StoryProgressData();
-            StoryRoguelikeRunData = story;*/
+
+            ArchiveSaveData =
+                archive ?? new ArchiveSaveData();
+
+            // ==========================================
+            // 6. 리소스 초기화
+            // ==========================================
+            await Task.Delay(m_initDelay);
 
             Report(0.65f, "Initializing resources");
-            await Task.Delay(m_initDelay);
+
             if (m_destroyed) return;
+
             InitResourceManager();
-            Report(0.80f, "Initializing static data");
+
+            // ==========================================
+            // 7. 고정 데이터 초기화
+            // ==========================================
             await Task.Delay(m_initDelay);
+
+            Report(0.80f, "Initializing static data");
+
             if (m_destroyed) return;
+
             InitDataBaseManager();
-            // Add cross-table ID and run-data validation here, when those schemas are finalized.
+
+            // ==========================================
+            // 8. 초기화 마무리 및 최초 저장
+            // ==========================================
+            await Task.Delay(m_initDelay);
 
             Report(0.95f, "Finalizing initialization");
-            await Task.Delay(m_initDelay);
+
+            if (m_destroyed) return;
+
             PlayData.LastLoginTime = loginTime;
-            //if (progress == null) SaveManager.Save(StoryProgressData);
+
             SaveManager.Save(PlayData);
+
+            // 기존 저장 파일이 없었던 경우에만 저장
+
+            if (rogueLite == null)
+                SaveManager.Save(RogueLiteSaveData);
+
+            if (archive == null)
+                SaveManager.Save(ArchiveSaveData);
+
             State = GameInitializationState.Ready;
         }
         catch (Exception e)
         {
             if (m_destroyed) return;
+
             State = GameInitializationState.Failed;
+
             InitializationError = e.Message;
+
             Debug.LogException(e);
-            OnInitializationFailed?.Invoke(InitializationError);
+
+            OnInitializationFailed?.Invoke(
+                InitializationError
+            );
+
             return;
         }
+
         Report(1f, "Ready");
+
         OnInitialized?.Invoke();
     }
 
@@ -209,6 +327,20 @@ public sealed class GameManager : MonoBehaviour
         ApplyVolumes();
     }
 
+    public void SaveRogueLiteProgress()
+    {
+        RequireReady();
+
+        SaveManager.Save(RogueLiteSaveData);
+    }
+
+    public void SaveArchive()
+    {
+        RequireReady();
+
+        SaveManager.Save(ArchiveSaveData);
+    }
+
     // Call only at a new-run start or after an entire node (including rewards) completes.
     // Never call on node entry, mid-node, on scene exit or on application quit.
     public void CommitNormalRun(RogueLikeRunData data)
@@ -266,8 +398,6 @@ public sealed class GameManager : MonoBehaviour
     }
     private void Report(float progress, string stage)
     {
-        Progress = progress;
-        Stage = stage;
         OnInitializationProgress?.Invoke(progress, stage);
 
         if (m_bootUI != null)
@@ -288,4 +418,5 @@ public sealed class GameManager : MonoBehaviour
         PlatformService?.Dispose();
         Instance = null;
     }
+
 }

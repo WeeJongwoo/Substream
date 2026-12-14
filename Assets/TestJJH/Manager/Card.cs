@@ -20,6 +20,10 @@ public class Card
 
     public float MemoryImprintRate => m_memoryImprintRate;
 
+    private bool m_isUpgrade = false;
+
+    public bool ISUpgrade => m_isUpgrade;   
+
     public float RecordedAmount()
     {
         return m_recordAmount;

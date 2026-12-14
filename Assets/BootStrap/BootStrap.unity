@@ -374,7 +374,7 @@ MonoBehaviour:
   m_bootSlider: {fileID: 1287881396}
   m_canvasGroup: {fileID: 1287881397}
   m_progressSpeed: 0.33
-  m_startButton: {fileID: 1464888881}
+  m_logInButton: {fileID: 1464888881}
   m_startText: {fileID: 1976093196}
   m_connect: {fileID: 1438572700}
   m_connectDotText: {fileID: 1826443854}
@@ -922,7 +922,7 @@ Transform:
   m_GameObject: {fileID: 1127414005}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1312,7 +1312,7 @@ GameObject:
   - component: {fileID: 1464888882}
   - component: {fileID: 1464888881}
   m_Layer: 5
-  m_Name: Button
+  m_Name: LogIn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

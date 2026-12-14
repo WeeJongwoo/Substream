@@ -15,6 +15,7 @@ MonoBehaviour:
   UnitTableList:
   - thisObject: {fileID: 0}
     IsDead: 0
+    IsSkillUpgraded: 0
     ID: 1
     Name: "\uC544\uC774\uBE44"
     HP: 2100
@@ -31,14 +32,15 @@ MonoBehaviour:
     Anim2Type: 2
   - thisObject: {fileID: 0}
     IsDead: 0
+    IsSkillUpgraded: 0
     ID: 2
     Name: "\uB8E8\uC774"
-    HP: 1500
-    ATK: 480
-    DEF: 250
-    Speed: 11
+    HP: 1800
+    ATK: 450
+    DEF: 450
+    Speed: 10
     CriticalRate: 0.3
-    CriticalDamage: 0.5
+    CriticalDamage: 0.4
     AetherRecoverPoint: 6
     Penetration: 0
     AggroRate: 0
@@ -47,11 +49,12 @@ MonoBehaviour:
     Anim2Type: 1
   - thisObject: {fileID: 0}
     IsDead: 0
+    IsSkillUpgraded: 0
     ID: 3
     Name: "\uC9C0\uC544"
     HP: 2700
-    ATK: 440
-    DEF: 500
+    ATK: 400
+    DEF: 550
     Speed: 9
     CriticalRate: 0.2
     CriticalDamage: 0.4
@@ -63,9 +66,10 @@ MonoBehaviour:
     Anim2Type: 2
   - thisObject: {fileID: 0}
     IsDead: 0
+    IsSkillUpgraded: 0
     ID: 4
     Name: "\uD558\uC774\uB514"
-    HP: 1800
+    HP: 2000
     ATK: 440
     DEF: 360
     Speed: 12
@@ -79,23 +83,8 @@ MonoBehaviour:
     Anim2Type: 2
   - thisObject: {fileID: 0}
     IsDead: 0
+    IsSkillUpgraded: 0
     ID: 5
-    Name: "\uC774\uBE0C"
-    HP: 1800
-    ATK: 700
-    DEF: 400
-    Speed: 8
-    CriticalRate: 0
-    CriticalDamage: 0.25
-    AetherRecoverPoint: 8
-    Penetration: 0
-    AggroRate: 0
-    AnimationPrefab: Character5
-    Anim1Type: 1
-    Anim2Type: 1
-  - thisObject: {fileID: 0}
-    IsDead: 0
-    ID: 6
     Name: "\uCE74\uC77C"
     HP: 2000
     ATK: 580
@@ -111,17 +100,1089 @@ MonoBehaviour:
     Anim2Type: 1
   - thisObject: {fileID: 0}
     IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 6
+    Name: "\uC774\uBE0C"
+    HP: 1800
+    ATK: 700
+    DEF: 400
+    Speed: 8
+    CriticalRate: 0
+    CriticalDamage: 0.25
+    AetherRecoverPoint: 8
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Character5
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
     ID: 1001
-    Name: Monster1
+    Name: "\uB4E4\uAC1C"
     HP: 3000
+    ATK: 100
+    DEF: 100
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1001
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1002
+    Name: "\uACF0"
+    HP: 5000
+    ATK: 150
+    DEF: 300
+    Speed: 11
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 1
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1002
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1003
+    Name: "\uC21C\uB85D"
+    HP: 4000
+    ATK: 250
+    DEF: 200
+    Speed: 10
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 1
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1003
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1004
+    Name: "\uAE4C\uB9C8\uADC0"
+    HP: 2500
+    ATK: 100
+    DEF: 100
+    Speed: 14
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1004
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1011
+    Name: "\uBCC0\uC774 \uB4E4\uAC1C"
+    HP: 3500
     ATK: 200
     DEF: 200
     Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1011
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1012
+    Name: "\uBCC0\uC774 \uACF0"
+    HP: 5500
+    ATK: 250
+    DEF: 400
+    Speed: 11
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1012
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1013
+    Name: "\uBCC0\uC774 \uC21C\uB85D"
+    HP: 4500
+    ATK: 350
+    DEF: 300
+    Speed: 10
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1013
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1014
+    Name: "\uBCC0\uC774 \uAE4C\uB9C8\uADC0"
+    HP: 3000
+    ATK: 200
+    DEF: 200
+    Speed: 14
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster1014
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1021
+    Name: "\uB291\uB300 \uC6B0\uB450\uBA38\uB9AC"
+    HP: 4000
+    ATK: 300
+    DEF: 300
+    Speed: 14
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster1021
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1022
+    Name: "\uBD81\uADF9\uACF0"
+    HP: 6000
+    ATK: 350
+    DEF: 500
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster1022
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1023
+    Name: "\uBB34\uC2A4"
+    HP: 5000
+    ATK: 450
+    DEF: 400
+    Speed: 8
     CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster1023
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1024
+    Name: "\uD770\uB9E4"
+    HP: 4000
+    ATK: 300
+    DEF: 300
+    Speed: 16
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster1024
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1031
+    Name: "\uAC80\uC740 \uB291\uB300 \uC81C\uB178\uD0A4\uC628"
+    HP: 5000
+    ATK: 400
+    DEF: 400
+    Speed: 16
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 5
+    Penetration: 0.3
+    AggroRate: 0
+    AnimationPrefab: Monster1031
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1032
+    Name: "\uD230\uB4DC\uB77C\uC758 \uD478\uB978 \uBC24"
+    HP: 7000
+    ATK: 450
+    DEF: 600
+    Speed: 15
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster1032
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1033
+    Name: "\uAC80\uC740 \uC5D8\uD06C \uBA54\uAC08\uB85C\uCF00\uB85C\uC2A4"
+    HP: 6000
+    ATK: 550
+    DEF: 500
+    Speed: 14
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster1033
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 1035
+    Name: "\uC5BC\uC5B4\uBD99\uC740 \uD30C\uB3C4\uC758 \uCC3D"
+    HP: 9000
+    ATK: 600
+    DEF: 600
+    Speed: 6
+    CriticalRate: 0
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 4
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster1034
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2001
+    Name: "\uC57D\uD0C8\uC790 \uB3CC\uACA9\uBCD1"
+    HP: 3750
+    ATK: 150
+    DEF: 150
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2001
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2002
+    Name: "\uC57D\uD0C8\uC790 \uC0AC\uACA9\uBCD1"
+    HP: 3500
+    ATK: 200
+    DEF: 100
+    Speed: 8
+    CriticalRate: 0.4
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 1
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2002
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2003
+    Name: "\uC0AC\uB0E5\uAC1C"
+    HP: 3000
+    ATK: 100
+    DEF: 100
+    Speed: 14
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster2003
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2004
+    Name: "\uC57D\uD0C8\uC790 \uD22C\uCC99\uBCD1"
+    HP: 3500
+    ATK: 200
+    DEF: 150
+    Speed: 10
+    CriticalRate: 0
+    CriticalDamage: 0
+    AetherRecoverPoint: 2
+    Penetration: 0.4
+    AggroRate: 0
+    AnimationPrefab: Monster2004
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2005
+    Name: "\uC57D\uD0C8\uC790 \uBC29\uD328\uBCD1"
+    HP: 4500
+    ATK: 100
+    DEF: 230
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2005
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2011
+    Name: "\uAC1C\uC870\uC790 \uB3CC\uACA9\uBCD1"
+    HP: 4250
+    ATK: 200
+    DEF: 200
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2011
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2012
+    Name: "\uAC1C\uC870\uC790 \uC800\uACA9\uBCD1"
+    HP: 3500
+    ATK: 250
+    DEF: 150
+    Speed: 9
+    CriticalRate: 0.5
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2012
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2013
+    Name: "\uC7A5\uAC11 \uC0AC\uB0E5\uAC1C"
+    HP: 3000
+    ATK: 150
+    DEF: 200
+    Speed: 13
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster2013
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2014
+    Name: "\uAC1C\uC870\uC790 \uC758\uBB34\uBCD1"
+    HP: 3500
+    ATK: 200
+    DEF: 200
+    Speed: 11
+    CriticalRate: 0
+    CriticalDamage: 0
+    AetherRecoverPoint: 3
+    Penetration: 0.4
+    AggroRate: 0
+    AnimationPrefab: Monster2014
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2015
+    Name: "\uAC1C\uC870\uC790 \uBC29\uD328\uBCD1"
+    HP: 5500
+    ATK: 150
+    DEF: 310
+    Speed: 7
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2015
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2021
+    Name: "\uC801\uC751\uC790 \uB3CC\uACA9\uBCD1"
+    HP: 4500
+    ATK: 200
+    DEF: 250
+    Speed: 14
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2021
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2022
+    Name: "\uC801\uC751\uC790 \uC800\uACA9\uBCD1"
+    HP: 4000
+    ATK: 300
+    DEF: 150
+    Speed: 12
+    CriticalRate: 0.6
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2022
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2025
+    Name: "\uC801\uC751\uC790 \uBC29\uD328\uBCD1 "
+    HP: 6000
+    ATK: 200
+    DEF: 400
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster2023
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2026
+    Name: "\uC801\uC751\uC790 \uC554\uC0B4\uBCD1"
+    HP: 4000
+    ATK: 300
+    DEF: 200
+    Speed: 17
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.25
+    AggroRate: 0
+    AnimationPrefab: Monster2024
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 2031
+    Name: "\uB9AC\uB354 \uC57D\uD0C8\uC790"
+    HP: 6000
+    ATK: 350
+    DEF: 350
+    Speed: 14
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 4
+    Penetration: 0.15
+    AggroRate: 0
+    AnimationPrefab: Monster2031
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3001
+    Name: "\uC9C4\uC555 \uC694\uC6D0"
+    HP: 3500
+    ATK: 170
+    DEF: 170
+    Speed: 12
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3001
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3002
+    Name: "\uC800\uACA9 \uC694\uC6D0"
+    HP: 2500
+    ATK: 220
+    DEF: 100
+    Speed: 14
+    CriticalRate: 0.4
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.3
+    AggroRate: 0
+    AnimationPrefab: Monster3002
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3003
+    Name: "\uACBD\uCC30\uACAC"
+    HP: 3000
+    ATK: 100
+    DEF: 100
+    Speed: 10
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3003
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3004
+    Name: "\uBC29\uD328 \uC694\uC6D0"
+    HP: 4500
+    ATK: 100
+    DEF: 250
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3004
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3011
+    Name: "\uC911\uC7A5\uAC11 \uC9C4\uC555 \uC694\uC6D0"
+    HP: 4000
+    ATK: 220
+    DEF: 200
+    Speed: 11
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3011
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3012
+    Name: "\uC911\uC7A5\uAC11 \uCCB4\uD3EC \uC694\uC6D0"
+    HP: 4000
+    ATK: 200
+    DEF: 220
+    Speed: 11
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3012
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3014
+    Name: "\uC911\uC7A5\uAC11 \uBC29\uD328 \uC694\uC6D0"
+    HP: 5000
+    ATK: 150
+    DEF: 320
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3014
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3021
+    Name: "\uD2B9\uC218 \uBD80\uB300 \uC9C4\uC555 \uC694\uC6D0"
+    HP: 4200
+    ATK: 260
+    DEF: 280
+    Speed: 13
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3021
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3022
+    Name: "\uD2B9\uC218 \uBD80\uB300 \uC800\uACA9 \uC694\uC6D0"
+    HP: 3500
+    ATK: 320
+    DEF: 170
+    Speed: 16
+    CriticalRate: 0.5
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.3
+    AggroRate: 0
+    AnimationPrefab: Monster3022
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3023
+    Name: "\uD2B9\uC218 \uBD80\uB300 \uAD70\uACAC "
+    HP: 3500
+    ATK: 150
+    DEF: 150
+    Speed: 15
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster3023
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3024
+    Name: "\uD2B9\uC218 \uBD80\uB300 \uBC29\uD328 \uC694\uC6D0"
+    HP: 6500
+    ATK: 220
+    DEF: 450
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster3024
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 3031
+    Name: "\uC138\uB974\uAC8C\uC774"
+    HP: 7000
+    ATK: 500
+    DEF: 500
+    Speed: 11
+    CriticalRate: 0.2
     CriticalDamage: 0.4
     AetherRecoverPoint: 5
     Penetration: 0
     AggroRate: 0
-    AnimationPrefab: Monster1
+    AnimationPrefab: Monster3031
     Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4001
+    Name: "\uD314\uCF58 \uC2A4\uD2B8\uB77C\uC774\uCEE4"
+    HP: 3000
+    ATK: 150
+    DEF: 200
+    Speed: 12
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster4001
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4002
+    Name: "\uD314\uCF58 \uBD04\uBC84"
+    HP: 3000
+    ATK: 150
+    DEF: 200
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4002
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4003
+    Name: "\uC13C\uD2F0\uB110 \uAC70\uB108"
+    HP: 3500
+    ATK: 150
+    DEF: 200
+    Speed: 8
+    CriticalRate: 0.3
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster4003
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4004
+    Name: "\uC13C\uD2F0\uB110 \uBC30\uB7EC\uC9C0"
+    HP: 3500
+    ATK: 150
+    DEF: 200
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4004
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4011
+    Name: "\uD314\uCF58 \uD53C\uC5C7"
+    HP: 3500
+    ATK: 200
+    DEF: 250
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster4011
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4012
+    Name: "\uD314\uCF58 \uBC84\uC2A4\uD130"
+    HP: 3500
+    ATK: 200
+    DEF: 250
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4012
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4013
+    Name: "\uC13C\uD2F0\uB110 \uB79C\uC11C"
+    HP: 4000
+    ATK: 250
+    DEF: 250
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster4013
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4014
+    Name: "\uC13C\uD2F0\uB110 \uC7AC\uBA38"
+    HP: 5000
+    ATK: 150
+    DEF: 300
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4014
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4015
+    Name: "\uD14C\uC6B0\uD2F0\uC2A4 \uB798\uBE44\uC800"
+    HP: 5500
+    ATK: 300
+    DEF: 300
+    Speed: 10
+    CriticalRate: 0
+    CriticalDamage: 0
+    AetherRecoverPoint: 4
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4015
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4016
+    Name: "\uD14C\uC6B0\uD2F0\uC2A4 \uBC30\uC2A4\uCC9C"
+    HP: 5500
+    ATK: 300
+    DEF: 300
+    Speed: 10
+    CriticalRate: 0
+    CriticalDamage: 0
+    AetherRecoverPoint: 4
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4016
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4021
+    Name: "\uD14C\uC6B0\uD2F0\uC2A4 \uC5B4\uB098\uC774\uC5BC\uB808\uC774\uD130"
+    HP: 6000
+    ATK: 350
+    DEF: 350
+    Speed: 10
+    CriticalRate: 0
+    CriticalDamage: 0
+    AetherRecoverPoint: 5
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4021
+    Anim1Type: 2
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 4022
+    Name: "\uD14C\uC6B0\uD2F0\uC2A4 \uC624\uBC84\uC2DC\uC5B4"
+    HP: 6000
+    ATK: 350
+    DEF: 350
+    Speed: 10
+    CriticalRate: 0
+    CriticalDamage: 0
+    AetherRecoverPoint: 5
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster4022
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5001
+    Name: "\uAE30\uB3D9\uD615 \uC548\uB4DC\uB85C\uC774\uB4DC A"
+    HP: 3200
+    ATK: 250
+    DEF: 150
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 1
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster5001
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5002
+    Name: "\uB3CC\uACA9\uD615 \uC548\uB4DC\uB85C\uC774\uB4DC A"
+    HP: 3400
+    ATK: 200
+    DEF: 200
+    Speed: 10
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 1
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster5002
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5003
+    Name: "\uC911\uC7A5\uAC11 \uC548\uB4DC\uB85C\uC774\uB4DC A"
+    HP: 3800
+    ATK: 150
+    DEF: 300
+    Speed: 6
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 1
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster5003
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5011
+    Name: "\uD654\uB825\uD615 \uC548\uB4DC\uB85C\uC774\uB4DC B"
+    HP: 3800
+    ATK: 250
+    DEF: 200
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0.1
+    AggroRate: 0
+    AnimationPrefab: Monster5011
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5012
+    Name: "\uD3EC\uACA9\uD615 \uC548\uB4DC\uB85C\uC774\uB4DC B"
+    HP: 3800
+    ATK: 220
+    DEF: 220
+    Speed: 8
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster5012
+    Anim1Type: 1
+    Anim2Type: 1
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5013
+    Name: "\uBCF5\uD569\uD615 \uC548\uB4DC\uB85C\uC774\uB4DC B"
+    HP: 4500
+    ATK: 180
+    DEF: 300
+    Speed: 6
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 2
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster5013
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5023
+    Name: "\uC911\uC7A5\uAC11 \uC548\uB4DC\uB85C\uC774\uB4DC? C"
+    HP: 5000
+    ATK: 300
+    DEF: 400
+    Speed: 12
+    CriticalRate: 0.2
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 4
+    Penetration: 0
+    AggroRate: 0
+    AnimationPrefab: Monster5023
+    Anim1Type: 2
+    Anim2Type: 2
+  - thisObject: {fileID: 0}
+    IsDead: 0
+    IsSkillUpgraded: 0
+    ID: 5024
+    Name: "\uD654\uB825\uD615 \uC548\uB4DC\uB85C\uC774\uB4DC? C"
+    HP: 4200
+    ATK: 400
+    DEF: 300
+    Speed: 8
+    CriticalRate: 0.4
+    CriticalDamage: 0.3
+    AetherRecoverPoint: 3
+    Penetration: 0.2
+    AggroRate: 0
+    AnimationPrefab: Monster5024
+    Anim1Type: 1
     Anim2Type: 1

@@ -335,18 +335,24 @@ public abstract class Unit
     private UnitManagingSystem m_system;
     private bool m_isCharacter = true;
     private int m_identifierKey;
-    private int m_position;
+    private int m_position = 0;
 
     private int m_assimilation;
 
     // 전투 시작 시 부여되고 절대 변하지 않는 식별값
     public int IdentitierKey => m_identifierKey;
 
+    public void SetPosition(int position)
+    {
+        m_position = position;
+    }
+
     // 전투 중 변경 가능한 실제 위치
     public int Position => m_position;
 
     public GameObject thisObject;
     public bool IsDead = false;
+    public bool IsSkillUpgraded = false;
 
     public bool IsCharacter
     {

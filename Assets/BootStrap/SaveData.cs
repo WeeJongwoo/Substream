@@ -29,7 +29,7 @@ public sealed class PlayData : SaveData
     public int ScreenHeight;
     public bool IsFullScreen = true;
     public bool Tutorial0IsClear = false;
-
+    public bool IsFullScreen = true;
     public override void Validate()
     {
         if (string.IsNullOrWhiteSpace(Language) ||
@@ -168,6 +168,14 @@ public sealed class RandomEventNodeSaveData : NodeSaveData
 
 
 
+[Serializable]
+public sealed class RogueLiteSaveData : SaveData
+{
+    public int Point;
+
+    public List<int> ActivatedNodeIDs = new List<int>();
+}
+
 
 [Serializable]
 public sealed class UnitRunSaveData
@@ -178,6 +186,7 @@ public sealed class UnitRunSaveData
     public int CurrentHP;
     public int SkillPoint;
     public float Assimilation;
+    public bool IsSkillUpgraded = false;
 }
 
 [Serializable]
@@ -189,7 +198,6 @@ public sealed class CardRunSaveData
     public float MemoryImprintRate;
 }
 
-
 // Shared checkpoint fields. The exact node, card and unit schema will be expanded later.
 [Serializable]
 public abstract class RunSaveData : SaveData
@@ -200,7 +208,7 @@ public abstract class RunSaveData : SaveData
     [JsonProperty(Required = Required.Always)] public List<UnitRunSaveData> Units = new List<UnitRunSaveData>();
     [JsonProperty(Required = Required.Always)] public List<CardRunSaveData> Cards = new List<CardRunSaveData>();
     [JsonProperty(Required = Required.Always)] public List<int> OpartsIDs = new List<int>();
-    public int Credit;
+    public int Credit = 0;
 
     public override void Validate()
     {
@@ -255,3 +263,29 @@ public sealed class StoryProgressData : SaveData
 }
  
  */
+
+[Serializable]
+public sealed class CharacterArchiveData
+{
+    public int UnitID;
+
+    public List<int> AcquiredCardIDs = new();
+
+    public List<int> UpgradedCardIDs = new();
+
+    public bool IsSkillUpgraded;
+
+    public bool IsCalamityRevealed;
+}
+
+[Serializable]
+public sealed class ArchiveSaveData : SaveData
+{
+    public List<CharacterArchiveData> Characters = new();
+
+    public List<int> DiscoveredMonsterIDs = new();
+
+    public List<int> AcquiredOpartsIDs = new();
+}
+
+

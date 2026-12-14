@@ -9,7 +9,7 @@ public class UseCardTableData
 {
     public int UnitID;
     public int CardID;
-    public bool BeginningCard;
+    public int Count;
 }
 
 [CreateAssetMenu(

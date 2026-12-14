@@ -228,7 +228,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DontDestroyOnLoadManager: {fileID: 189871635}
-  ResourceManager: {fileID: 0}
 --- !u!1 &189871632
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,6 +277,7 @@ MonoBehaviour:
   m_skillTable: {fileID: 11400000, guid: 4c428277dc980874190cefce4e76ee2b, type: 2}
   m_useCardTable: {fileID: 11400000, guid: 10ddd3775e565c1498a18702108db85a, type: 2}
   m_unitTable: {fileID: 11400000, guid: c67b2c13fa872004b91bb96fd3b14a40, type: 2}
+  m_monsterGroupTable: {fileID: 11400000, guid: 57a32a4dd7813564f913b01fc92a0780, type: 2}
 --- !u!1 &777609475
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,6 +407,7 @@ MonoBehaviour:
   - SkillTable
   - UnitTable
   - LocalUser
+  - MonsterGroupTable
 --- !u!4 &1929458772
 Transform:
   m_ObjectHideFlags: 0
