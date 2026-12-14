@@ -142,9 +142,7 @@ public class StartRogLikeLoadPage : UIPage
         if (m_partyDatas == null)
         {
             // 기존 Run 이어하기
-            m_rogLikeRunManager.InitializeParty(
-                GameManager.Instance.RogueLikeRunData
-            );
+            m_rogLikeRunManager.InitializeParty();
 
             Report(m_initializeProgress, "RunData Restored");
 
@@ -196,7 +194,7 @@ public class StartRogLikeLoadPage : UIPage
         Report(m_initializeProgress, "Loading Scene");
 
         AsyncOperation operation =
-            SceneManager.LoadSceneAsync("Lobby");
+            SceneManager.LoadSceneAsync("Layer");
 
         operation.allowSceneActivation = false;
 

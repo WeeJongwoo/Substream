@@ -162,7 +162,7 @@ public class RogLikeRunManager : MonoBehaviour
         // 5. 초기 오파츠 설정
     }
 
-    public void InitializeParty(RogueLikeRunData runData)
+    public void InitializeParty()
     {
         gameManager.ReloadNormalCheckpoint();
     }

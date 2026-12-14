@@ -166,7 +166,7 @@ public class LobbySelection : MonoBehaviour
             Debug.Log("저장된 기록 없음");
             return;
         }
-        if (m_roglikeRunManager.runData.CurrentNodeID > -1)
+        if (GameManager.Instance.RogueLikeRunData.CurrentNodeID > -1)
         {
             m_pageManager.OpenPage(m_startRogLikeLoadPage);
         }
