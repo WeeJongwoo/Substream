@@ -2,25 +2,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum StageType
+public enum ENodeType
 {
-    Battle,
-    Shop,
-    RandomEvent,
-    Boss
+    Battle = 1,
+    Shop = 2,
+    RandomEvent = 3,
+    BossRest = 4
 }
 
 public class StageNode
 {
-    public string stageID;
-    public int levelIndex;
-    public int stageIndex;
+    public string stageID; // = nodeID
+    public int levelIndex; // = Column
+    public int stageIndex; // = index
 
-    public StageType stageType;
-    public List<string> nextNodeIDs = new List<string>();
+    public ENodeType stageType; // = ENodeType
+    public List<string> nextNodeIDs = new List<string>(); // ConnectedNodeIDs;
 
-    public bool isCleared;
-    public bool isActive;
+    public bool isCleared; // = IsCompleted
+    public bool isActive; // 
 
     // 배치용 랜덤 오프셋 (생성 시 결정, 데이터에 저장되어 씬 재로드 시에도 유지)
     public float offsetX;

@@ -29,7 +29,6 @@ public sealed class PlayData : SaveData
     public int ScreenHeight;
     public bool IsFullScreen = true;
     public bool Tutorial0IsClear = false;
-    public bool IsFullScreen = true;
     public override void Validate()
     {
         if (string.IsNullOrWhiteSpace(Language) ||
@@ -44,14 +43,6 @@ public sealed class PlayData : SaveData
     private static bool ValidVolume(float v) => !float.IsNaN(v) && v >= 0f && v <= 1f;
 }
 
-
-public enum ENodeType
-{
-    Battle = 1,
-    Rest = 2,
-    Shop = 3,
-    RandomEvent = 4
-}
 
 public enum EBattleType
 {
@@ -78,11 +69,15 @@ public abstract class NodeSaveData
 
     public abstract ENodeType NodeType { get; }
 
-    public float Column;
-    public float Index;
+    public float LevelIndex;
+    public float StageIndex;
 
-    public bool IsCompleted;
-    public List<int> ConnectedNodeIDs = new List<int>();
+    public bool isCleared;
+    public List<int> nextNodeIDs = new List<int>();
+
+    public float offsetX;
+    public float offsetY;
+
     public virtual void Validate()
     {
         // 공통 노드 정보 검증
@@ -122,7 +117,7 @@ public sealed class BattleNodeSaveData : NodeSaveData
 [Serializable]
 public sealed class RestNodeSaveData : NodeSaveData
 {
-    public override ENodeType NodeType => ENodeType.Rest;
+    public override ENodeType NodeType => ENodeType.BossRest;
 }
 
 
@@ -213,7 +208,7 @@ public abstract class RunSaveData : SaveData
     public override void Validate()
     {
         if (Nodes == null || Units == null || OpartsIDs == null || Cards == null ||
-            Nodes.Exists(x => x == null || x.ConnectedNodeIDs == null) ||
+            Nodes.Exists(x => x == null || x.nextNodeIDs == null) ||
             Units.Exists(x => x == null) || 
             Cards.Exists(x => x == null))
             throw new InvalidOperationException("Invalid run checkpoint.");
@@ -223,7 +218,8 @@ public abstract class RunSaveData : SaveData
 [Serializable]
 public sealed class RogueLikeRunData : RunSaveData
 {
-    public int PageIndex;
+    public int PageIndex; // Layer Index
+
     public int Level = 1;
     public int Experience;
 }

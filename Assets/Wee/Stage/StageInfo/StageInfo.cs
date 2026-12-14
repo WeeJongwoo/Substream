@@ -58,14 +58,14 @@ public class StageInfo : MonoBehaviour
         Hide();
     }
 
-    string GetStageTypeName(StageType type)
+    string GetStageTypeName(ENodeType type)
     {
         switch (type)
         {
-            case StageType.Battle: return "전투";
-            case StageType.Shop: return "상점";
-            case StageType.RandomEvent: return "랜덤 이벤트";
-            case StageType.Boss: return "보스";
+            case ENodeType.Battle: return "전투";
+            case ENodeType.Shop: return "상점";
+            case ENodeType.RandomEvent: return "랜덤 이벤트";
+            case ENodeType.BossRest: return "보스";
             default: return "알 수 없음";
         }
     }

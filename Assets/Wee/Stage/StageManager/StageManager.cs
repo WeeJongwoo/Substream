@@ -61,11 +61,11 @@ public class StageManager : MonoBehaviour
             int numOfNodes = (isFirstLevel || isLastLevel) ? 1 : Random.Range(1, 4);
 
             // 이 레벨에서 등장 가능한 특수 타입 결정 (레벨당 1종만)
-            StageType? forcedSpecialType = null;
+            ENodeType? forcedSpecialType = null;
 
             if (isLastLevel)
             {
-                forcedSpecialType = StageType.Boss;
+                forcedSpecialType = ENodeType.BossRest;
             }
             else if (!isFirstLevel)
             {
@@ -76,21 +76,21 @@ public class StageManager : MonoBehaviour
                 if (shopReady && eventReady)
                 {
                     // 둘 다 가능 → 상점 우선
-                    forcedSpecialType = StageType.Shop;
+                    forcedSpecialType = ENodeType.Shop;
                 }
                 else if (shopReady)
                 {
-                    forcedSpecialType = StageType.Shop;
+                    forcedSpecialType = ENodeType.Shop;
                 }
                 else if (eventReady)
                 {
-                    forcedSpecialType = StageType.RandomEvent;
+                    forcedSpecialType = ENodeType.RandomEvent;
                 }
             }
 
             // 특수 타입이 배정될 노드 인덱스 (레벨 내 랜덤 1개)
             int specialNodeIndex = -1;
-            if (forcedSpecialType.HasValue && forcedSpecialType.Value != StageType.Boss)
+            if (forcedSpecialType.HasValue && forcedSpecialType.Value != ENodeType.BossRest)
             {
                 specialNodeIndex = Random.Range(0, numOfNodes);
             }
@@ -102,7 +102,7 @@ public class StageManager : MonoBehaviour
 
                 if (isLastLevel)
                 {
-                    node.stageType = StageType.Boss;
+                    node.stageType = ENodeType.BossRest;
                 }
                 else if (j == specialNodeIndex && forcedSpecialType.HasValue)
                 {
@@ -110,19 +110,19 @@ public class StageManager : MonoBehaviour
                 }
                 else
                 {
-                    node.stageType = StageType.Battle;
+                    node.stageType = ENodeType.Battle;
                 }
 
                 level.nodes.Add(node);
             }
 
             // 쿨다운 갱신: 해당 타입이 이 레벨에 배치되었으면 다음 쿨다운 설정
-            if (forcedSpecialType == StageType.Shop)
+            if (forcedSpecialType == ENodeType.Shop)
             {
                 shopAvailableAt = i + Random.Range(shopCooldownMin, shopCooldownMax + 1);
                 // 이벤트는 건드리지 않음 - 다음 레벨부터 다시 체크
             }
-            else if (forcedSpecialType == StageType.RandomEvent)
+            else if (forcedSpecialType == ENodeType.RandomEvent)
             {
                 eventAvailableAt = i + Random.Range(eventCooldownMin, eventCooldownMax + 1);
             }

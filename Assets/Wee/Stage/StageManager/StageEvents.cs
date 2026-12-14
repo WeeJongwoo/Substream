@@ -5,7 +5,7 @@ using UnityEngine;
 public struct StageEventData
 {
     public string stageID;
-    public StageType stageType;
+    public ENodeType stageType;
     public int level;
 }
 

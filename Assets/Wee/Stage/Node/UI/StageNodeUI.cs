@@ -55,26 +55,26 @@ public class StageNodeUI : MonoBehaviour
         }
     }
 
-    Color GetStageTypeColor(StageType type)
+    Color GetStageTypeColor(ENodeType type)
     {
         switch (type)
         {
-            case StageType.Battle: return new Color(0.9f, 0.3f, 0.3f);  // 빨강
-            case StageType.Shop: return new Color(0.3f, 0.8f, 0.3f);  // 초록
-            case StageType.RandomEvent: return new Color(0.3f, 0.5f, 0.9f);  // 파랑
-            case StageType.Boss: return new Color(0.7f, 0.2f, 0.8f);  // 보라
+            case ENodeType.Battle: return new Color(0.9f, 0.3f, 0.3f);  // 빨강
+            case ENodeType.Shop: return new Color(0.3f, 0.8f, 0.3f);  // 초록
+            case ENodeType.RandomEvent: return new Color(0.3f, 0.5f, 0.9f);  // 파랑
+            case ENodeType.BossRest: return new Color(0.7f, 0.2f, 0.8f);  // 보라
             default: return Color.white;
         }
     }
 
-    string GetStageTypeLabel(StageType type)
+    string GetStageTypeLabel(ENodeType type)
     {
         switch (type)
         {
-            case StageType.Battle: return "전투";
-            case StageType.Shop: return "상점";
-            case StageType.RandomEvent: return "이벤트";
-            case StageType.Boss: return "보스";
+            case ENodeType.Battle: return "전투";
+            case ENodeType.Shop: return "상점";
+            case ENodeType.RandomEvent: return "이벤트";
+            case ENodeType.BossRest: return "보스";
             default: return "???";
         }
     }

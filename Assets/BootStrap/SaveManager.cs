@@ -40,7 +40,7 @@ public sealed class NodeSaveDataConverter : JsonConverter
                 node = new BattleNodeSaveData();
                 break;
 
-            case ENodeType.Rest:
+            case ENodeType.BossRest:
                 node = new RestNodeSaveData();
                 break;
 
