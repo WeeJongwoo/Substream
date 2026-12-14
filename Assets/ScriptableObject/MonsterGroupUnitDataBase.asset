@@ -12,4 +12,307 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f796a7a1f9dce994ab9cca3be74ddd0f, type: 3}
   m_Name: MonsterGroupUnitDataBase
   m_EditorClassIdentifier: 
-  MonsterGroupUnitTableList: []
+  MonsterGroupTableList:
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0
+  - GroupID: 0
+    MonsterID: 
+    Scale: 0

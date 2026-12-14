@@ -18,6 +18,7 @@ public class CSVManager : MonoBehaviour
         "UseCardTable",
         "SkillTable",
         "LocalUser",
+        "MonsterGroupTable"
     };
 
     //CSV파일 파싱 직후 저장 공간
@@ -26,7 +27,8 @@ public class CSVManager : MonoBehaviour
     private List<Dictionary<string, object>> UseCardTable = new List<Dictionary<string, object>>();
     private List<Dictionary<string, object>> SkillTable = new List<Dictionary<string, object>>();
     private List<Dictionary<string, object>> LocalUser = new List<Dictionary<string, object>>();
-
+    private List<Dictionary<string, object>> MonsterGroupTable = new List<Dictionary<string, object>>();
+    
     public void Initialize(Dictionary<string, DataScriptableObjects> database)
     {
         foreach (var fn in FILE_NAME)
@@ -137,7 +139,6 @@ public class CSVManager : MonoBehaviour
                         // data에서 가져온 값을 속성의 타입에 맞게 변환하여 newData의 해당 속성에 저장
                         fieldesType[i].SetValue(newData, Convert.ChangeType(dataTable[fieldesName[i]], fieldesType[i].FieldType));
                     }
-                    Debug.Log(fieldesName[i]);
                 }
             }
             if (!datacontainers.ContainsKey(dataName))

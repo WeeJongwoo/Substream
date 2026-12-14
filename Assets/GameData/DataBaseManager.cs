@@ -20,37 +20,42 @@ public class DataBaseManager : ScriptableObject
     private UseCardTableDataBase m_useCardTable;
 
     [SerializeField]
-    private MonsterGroupUnitTableDataBase m_monsterGroupUnitTable;
+    private MonsterGroupTableDataBase m_monsterGroupUnitTable;
 
     public CardTableDataBase CardTableDataBase { get => m_cardTable; }
     public SkillTableDataBase SkillTableDataBase { get => m_skillTable; }
     public UnitTableDataBase UnitTableDataBase { get => m_unitTable; }
     public UseCardTableDataBase UseCardDataBase { get => m_useCardTable; }
-    public MonsterGroupUnitTableDataBase MonsterGroupUnitTableDataBase { get => m_monsterGroupUnitTable; }
+    public MonsterGroupTableDataBase MonsterGroupUnitTableDataBase { get => m_monsterGroupUnitTable; }
 
     public CardTableData CardTable(int ID)
     {
-        return m_cardTable.CardTable[ID];
+        if (m_cardTable.CardTable.ContainsKey(ID)) return m_cardTable.CardTable[ID];
+        return null;
     }
 
     public SkillTableData SkillTable(int ID)
     {
-        return m_skillTable.SkillTable[ID];
+        if (m_skillTable.SkillTable.ContainsKey(ID)) return m_skillTable.SkillTable[ID];
+        return null;
     }
 
     public UnitTableData UnitTable(int ID)
     {
-        return m_unitTable.UnitTable[ID];
+        if (m_unitTable.UnitTable.ContainsKey(ID)) return m_unitTable.UnitTable[ID];
+        return null;
     }
 
     public UseCardTableData UseCard(int PrototypeUnitID, int CardID)
     {
-        return m_useCardTable.UseCardTable[(PrototypeUnitID, CardID)];
+        if (m_useCardTable.UseCardTable.ContainsKey((PrototypeUnitID,CardID))) return m_useCardTable.UseCardTable[(PrototypeUnitID, CardID)];
+        return null;
     }
 
-    public MonsterGroupUnitTableData MonsterGroupUnitTable(int ID)
+    public MonsterGroupTableData MonsterGroupUnitTable(int ID)
     {
-        return m_monsterGroupUnitTable.MonsterGroupUnitTable[ID];
+        if (m_monsterGroupUnitTable.MonsterGroupTable.ContainsKey(ID)) return m_monsterGroupUnitTable.MonsterGroupTable[ID];
+        return null;
     }
 
     public void Initialize()

@@ -6,6 +6,7 @@ using UnityEngine;
 using System.IO;
 using UnityEngine.UI;
 using System.Text;
+using Spine.Unity;
 
 
 public class ResourceManager : MonoBehaviour
@@ -21,6 +22,8 @@ public class ResourceManager : MonoBehaviour
     private Dictionary<string, Sprite> Card_Frame_Dic = new Dictionary<string, Sprite>();
     private Dictionary<string, Sprite> Unit_Portrait_Dic = new Dictionary<string, Sprite>();
     private Dictionary<string, Sprite> Status_Effect_Image_Dic = new Dictionary<string, Sprite>();
+    private Dictionary<string, GameObject> Unit_Spine_Dic = new Dictionary<string, GameObject>();
+    private Dictionary<string, Sprite> Unit_ART_Dic = new Dictionary<string, Sprite>();
 
     public Sprite Battle_BGI(int id)
     {
@@ -46,6 +49,15 @@ public class ResourceManager : MonoBehaviour
     {
         return Status_Effect_Image_Dic[KeyConvert(id)];
     }
+    public GameObject Unit_Spine(int id)
+    {
+        return Unit_Spine_Dic[KeyConvert(id)];
+    }
+    public Sprite Unit_ART(int id)
+    {
+        return Unit_ART_Dic[KeyConvert(id)];
+    }
+
 
     public void Initialize()
     {
@@ -73,6 +85,14 @@ public class ResourceManager : MonoBehaviour
         {
             Status_Effect_Image_Dic.Add(GetLastEightCharacters(statuseffect.name), statuseffect);
         }
+        foreach (var unitSpine in ResourceDataBase.Unit_Spine)
+        {
+            Unit_Spine_Dic.Add(GetLastEightCharacters(unitSpine.name), unitSpine);
+        }
+        foreach (var unitart in ResourceDataBase.Unit_ART)
+        {
+            Unit_ART_Dic.Add(GetLastEightCharacters(unitart.name), unitart);
+        }
     }
 
 
@@ -97,20 +117,10 @@ public class ResourceManager : MonoBehaviour
 
     public string KeyConvert(int id)
     {
-        m_keyBuilder.Clear();
-        for (int k = 7; k > -1; k--)
-        {
-            int cost = id;
-            int p = (int)Math.Pow(10, k);
-            int c = cost / p;
-            if (c == 0) m_keyBuilder.Append(c);
-            else
-            {
-                m_keyBuilder.Append(id);
-                break;
-            }
-        }
-        return m_keyBuilder.ToString();
+        if (id < 0 || id > 99999999)
+            return "ERROR";
+
+        return id.ToString("D8");
     }
 
     public string GetLastEightCharacters(string value)

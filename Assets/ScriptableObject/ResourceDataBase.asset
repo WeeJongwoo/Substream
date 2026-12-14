@@ -33,9 +33,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d6a17fb916b96684db6d17bdf3203b74, type: 3}
   - {fileID: 21300000, guid: e9f160d52039fa248b12b119343e9ecc, type: 3}
   - {fileID: 21300000, guid: d4052ca7a1a3cd64fafe281b70379211, type: 3}
+  - {fileID: 21300000, guid: b8e890a7750b17f41ad16b408b1c290a, type: 3}
   - {fileID: 21300000, guid: 4a58aa482a532894c91a7de055bce7dd, type: 3}
   Status_Effect_Image_List:
-  - {fileID: 21300000, guid: b28ee0c939730fc4fbe61752c82f3195, type: 3}
-  - {fileID: 21300000, guid: c5cb57e68cd9cfc4785f6b86109b0512, type: 3}
-  - {fileID: 21300000, guid: 015aaca71d74ac64ea6af218e22c68fb, type: 3}
+  - {fileID: 21300000, guid: ac29c1d219807a24f8ded30ca8ef397a, type: 3}
+  - {fileID: 21300000, guid: 0a012bf23107f6847be5685f69ca6191, type: 3}
+  - {fileID: 21300000, guid: 267c53d2f923b8044afcc50517452cb6, type: 3}
   - {fileID: 21300000, guid: 336325593b1bbb74cb9209761a9e94b2, type: 3}
+  Unit_Spine_List:
+  - {fileID: 388791275334597443, guid: 5ee22d3fd15318b439c6794f6f67ceb5, type: 3}
+  - {fileID: 388791275334597443, guid: 69e38048c719cf541a730f20248c39d5, type: 3}
+  - {fileID: 388791275334597443, guid: 79c9b5331bdaff6408667a93d7328069, type: 3}
+  - {fileID: 388791275334597443, guid: f50ee00656208024c8c164d7bb172f85, type: 3}
+  Unit_ART_List:
+  - {fileID: 21300000, guid: f74a72e596a5b70429841650336ba65d, type: 3}
+  - {fileID: 21300000, guid: d5373e87ce2926548afb7e8ad35656e9, type: 3}
+  - {fileID: 21300000, guid: 97809e63b9beebd469fdb7b601aa0af1, type: 3}
+  - {fileID: 21300000, guid: b02a6f33db452ef45bb365e8b688eb54, type: 3}

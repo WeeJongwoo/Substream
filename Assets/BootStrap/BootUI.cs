@@ -24,7 +24,7 @@ public class BootUI : MonoBehaviour
     public bool IsCompleted => m_bootSlider.value >= 1f;
 
     [SerializeField]
-    private Button m_startButton;
+    private Button m_logInButton;
     [SerializeField]
     private Text m_startText;
 
@@ -41,11 +41,11 @@ public class BootUI : MonoBehaviour
         m_bootSlider.value = 0f;
         
         m_bootSlider.gameObject.SetActive(true);
-        m_startButton.gameObject.SetActive(false);
+        m_logInButton.gameObject.SetActive(false);
         m_connect.SetActive(false);
         m_welcome.gameObject.SetActive(false);
 
-        m_startButton.onClick.AddListener(OnMouseClickUp);
+        m_logInButton.onClick.AddListener(OnMouseClickUp);
     }
 
     public void SetProgress(float progress)
@@ -107,43 +107,51 @@ public class BootUI : MonoBehaviour
 
         m_canvasGroup.alpha = 0f;
 
-        m_startButton.gameObject.SetActive(true);
+        m_logInButton.gameObject.SetActive(true);
     }
+
+    private bool m_isConnecting = false;
 
     private void OnMouseClickUp()
     {
+        if (m_isConnecting)
+            return;
+
+        m_isConnecting = true;
+        m_logInButton.interactable = false;
+
         StartCoroutine(DisableConnectButton());
     }
 
     private IEnumerator DisableConnectButton()
     {
-        yield return StartCoroutine(BlinkConnectButton());
-        StartCoroutine(ConnectToLobby());
+        yield return BlinkConnectButton();
+
+        yield return ConnectToLobby();
     }
 
     private IEnumerator BlinkConnectButton() 
     {
-        m_startButton.gameObject.SetActive(false);
+        m_logInButton.gameObject.SetActive(false);
         yield return new WaitForSecondsRealtime(0.05f);
-        m_startButton.gameObject.SetActive(true);
+        m_logInButton.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(0.04f);
-        m_startButton.gameObject.SetActive(false);
+        m_logInButton.gameObject.SetActive(false);
         yield return new WaitForSecondsRealtime(0.03f);
-        m_startButton.gameObject.SetActive(true);
+        m_logInButton.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(0.02f);
-        m_startButton.gameObject.SetActive(false);
+        m_logInButton.gameObject.SetActive(false);
         yield return new WaitForSecondsRealtime(0.3f);
     }
 
     private IEnumerator ConnectToLobby()
     {
-        m_startButton.interactable = false;
+        m_logInButton.interactable = false;
         m_connect.SetActive(true);
 
         Coroutine dotCoroutine = StartCoroutine(DotChange());
 
-        AsyncOperation operation =
-            SceneManager.LoadSceneAsync("Lobby");
+        AsyncOperation operation = SceneManager.LoadSceneAsync("Lobby");
 
         operation.allowSceneActivation = false;
 

@@ -7,19 +7,16 @@ public class CSVEditMaster : MonoBehaviour
 {
     [SerializeField]
     DataTableLoadManager DontDestroyOnLoadManager;
-    [SerializeField]
-    ResourceManager ResourceManager;
 
     void Start()
     {
         DontDestroyOnLoadManager.Initialize();
-        ResourceManager.Initialize();
-
 #if UNITY_EDITOR
         EditorUtility.SetDirty(DontDestroyOnLoadManager.CardTableDataBase);
         EditorUtility.SetDirty(DontDestroyOnLoadManager.SkillTableDataBase);
         EditorUtility.SetDirty(DontDestroyOnLoadManager.UnitTableDataBase);
         EditorUtility.SetDirty(DontDestroyOnLoadManager.UseCardDataBase);
+        EditorUtility.SetDirty(DontDestroyOnLoadManager.MonsterGroupTableData);
         AssetDatabase.SaveAssets();
 #endif
     }

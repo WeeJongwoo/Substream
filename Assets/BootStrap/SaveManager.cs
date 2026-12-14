@@ -98,6 +98,8 @@ public sealed class SaveManager
         Register<RogueLikeRunData>("RogueLikeRunData.json", 1);
         //Register<StoryProgressData>("StoryProgressData.json", 1);
         //Register<StoryRoguelikeRunData>("StoryRoguelikeRunData.json", 1);
+        Register<RogueLiteSaveData>("RogueLiteRunData.json", 1);
+        Register<ArchiveSaveData>("ArchiveSaveData.json", 1);
     }
 
     private void Register<T>(string name, int version) where T : SaveData

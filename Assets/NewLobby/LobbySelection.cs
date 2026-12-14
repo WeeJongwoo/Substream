@@ -6,7 +6,18 @@ using UnityEngine.UI;
 
 public class LobbySelection : MonoBehaviour
 {
+    [Header("PageManaging")]
+    [SerializeField]
+    private PageManager m_pageManager;
+    [SerializeField]
+    private UIPage m_unitSelectPage;
+    [SerializeField]
+    private UIPage m_encyclopediaPage;
+    [SerializeField]
+    private StartRogLikeLoadPage m_startRogLikeLoadPage;
+
     private GameObject m_selectedContent;
+
     [Header("Menus")]
     [SerializeField]
     private GameObject m_content1;
@@ -21,7 +32,7 @@ public class LobbySelection : MonoBehaviour
     [SerializeField]
     private Button m_rogLikeMod;
     [SerializeField]
-    private Button m_Encyclopedia;
+    private Button m_encyclopedia;
     [SerializeField]
     private Button m_disconnect;
 
@@ -39,7 +50,12 @@ public class LobbySelection : MonoBehaviour
     [SerializeField]
     private Button m_rogLikeContinue;
     [SerializeField]
+    private Button m_rogLiteMeta;
+    [SerializeField]
     private Button m_rogLikeReturn;
+
+    [SerializeField]
+    private RogLikeRunManager m_roglikeRunManager;
 
     private Vector3 m_contentOrigin = new Vector3(0,360,0);
     private Vector3 m_contentInvisable = new Vector3(640,360,0);
@@ -77,6 +93,11 @@ public class LobbySelection : MonoBehaviour
         });
 
         m_disconnect.onClick.AddListener(Exit);
+
+        m_rogLikeNew.onClick.AddListener(OpenNewRogLike);
+        m_rogLikeContinue.onClick.AddListener(RogLikeContinue);
+
+        m_encyclopedia.onClick.AddListener(OpenmEncyclopediaPage);
     }
 
     private void StartChange(GameObject content)
@@ -121,5 +142,38 @@ public class LobbySelection : MonoBehaviour
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();
 #endif
+    }
+
+    private void OpenNewRogLike()
+    { 
+        m_pageManager.OpenPage(m_unitSelectPage);
+    }
+
+    private void OpenmEncyclopediaPage()
+    {
+        m_pageManager.OpenPage(m_encyclopediaPage);
+    }
+
+    private void RogLikeContinue()
+    {
+        if (GameManager.Instance == null)
+        {
+            Debug.Log("gameManager못찾았음");
+            return;
+        }
+        if (GameManager.Instance.RogueLikeRunData == null)
+        {
+            Debug.Log("저장된 기록 없음");
+            return;
+        }
+        if (m_roglikeRunManager.runData.CurrentNodeID > -1)
+        {
+            m_pageManager.OpenPage(m_startRogLikeLoadPage);
+        }
+        else 
+        {
+            Debug.Log("정상 저장되지 않았습니다.");
+            return;
+        }
     }
 }
